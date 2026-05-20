@@ -1,0 +1,2967 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ВПР: вьюер спецификации</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --panel-2: #eef3f8;
+        --text: #1f2933;
+        --muted: #657080;
+        --border: #d7dee8;
+        --blue: #2563eb;
+        --green: #16805f;
+        --amber: #a16207;
+        --red: #b42318;
+        --violet: #6d28d9;
+        --shadow: 0 10px 24px rgba(31, 41, 51, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Arial, sans-serif;
+        font-size: 15px;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+      }
+
+      .topbar {
+        background: #182230;
+        color: #ffffff;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 260px;
+      }
+
+      .brand-title {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .brand-subtitle {
+        color: #cbd5e1;
+        font-size: 13px;
+      }
+
+      .source-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .status-pill {
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.08);
+        color: #e5e7eb;
+        border-radius: 6px;
+        padding: 7px 10px;
+        font-size: 13px;
+      }
+
+      .file-input {
+        width: 250px;
+        color: #e5e7eb;
+      }
+
+      .toolbar {
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 20px;
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) 150px 180px 150px 150px;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .control,
+      .select {
+        width: 100%;
+        height: 38px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        border-radius: 6px;
+        padding: 0 10px;
+      }
+
+      .main {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        border-right: 1px solid var(--border);
+        background: #ffffff;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+
+      .stats {
+        padding: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stat {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 10px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+        font-weight: 750;
+      }
+
+      .stat-label {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+      }
+
+      .task-list {
+        overflow: auto;
+        padding: 8px;
+      }
+
+      .task-item {
+        width: 100%;
+        border: 1px solid transparent;
+        background: transparent;
+        text-align: left;
+        border-radius: 6px;
+        padding: 10px;
+        cursor: pointer;
+        display: grid;
+        gap: 7px;
+      }
+
+      .task-item:hover {
+        background: #f6f8fb;
+        border-color: var(--border);
+      }
+
+      .task-item.active {
+        background: #eef6ff;
+        border-color: #9ac3ff;
+      }
+
+      .task-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .task-id {
+        font-weight: 750;
+        color: #111827;
+      }
+
+      .task-topic {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .badge {
+        border-radius: 999px;
+        padding: 3px 8px;
+        font-size: 12px;
+        line-height: 1.2;
+        border: 1px solid transparent;
+      }
+
+      .badge.group {
+        color: var(--violet);
+        background: #f3efff;
+        border-color: #ddd1ff;
+      }
+
+      .badge.risk-low {
+        color: var(--green);
+        background: #ecfdf5;
+        border-color: #bbf7d0;
+      }
+
+      .badge.risk-medium {
+        color: var(--amber);
+        background: #fffbeb;
+        border-color: #fde68a;
+      }
+
+      .badge.risk-high,
+      .badge.risk-very_high {
+        color: var(--red);
+        background: #fff1f0;
+        border-color: #fecaca;
+      }
+
+      .content {
+        min-width: 0;
+        overflow: auto;
+        padding: 20px;
+      }
+
+      .empty {
+        background: var(--panel);
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        padding: 30px;
+        color: var(--muted);
+      }
+
+      .detail {
+        max-width: 1120px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .detail-header,
+      .section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .detail-header {
+        padding: 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .header-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        line-height: 1.45;
+        margin-top: 6px;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .meta {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 9px;
+      }
+
+      .meta-label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .meta-value {
+        margin-top: 4px;
+        font-weight: 650;
+      }
+
+      .section {
+        padding: 16px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 760;
+      }
+
+      .two-columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .field {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 12px;
+      }
+
+      .field:last-child {
+        margin-bottom: 0;
+      }
+
+      .field-label {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+
+      .field-value {
+        line-height: 1.5;
+      }
+
+      .term-note {
+        margin: 0 0 12px;
+        color: var(--muted);
+        line-height: 1.45;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+
+      .param-list {
+        display: grid;
+        gap: 7px;
+      }
+
+      .param-item {
+        display: grid;
+        grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        border: 1px solid var(--border);
+        background: #f8fafc;
+        border-radius: 6px;
+        padding: 8px 10px;
+      }
+
+      .param-key {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+        font-size: 13px;
+        color: #344054;
+        word-break: break-word;
+      }
+
+      .param-desc {
+        line-height: 1.4;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 19px;
+      }
+
+      li {
+        margin: 4px 0;
+        line-height: 1.45;
+      }
+
+      .demo {
+        white-space: pre-wrap;
+        line-height: 1.5;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 12px;
+      }
+
+      .json-box {
+        white-space: pre-wrap;
+        overflow: auto;
+        max-height: 480px;
+        line-height: 1.45;
+        background: #111827;
+        color: #e5e7eb;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 13px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+
+      .batch-control {
+        width: 96px;
+        height: 36px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        border-radius: 6px;
+        padding: 0 10px;
+      }
+
+      .batch-label {
+        align-self: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .btn {
+        height: 36px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        border-radius: 6px;
+        padding: 0 12px;
+        cursor: pointer;
+      }
+
+      .btn.primary {
+        background: var(--blue);
+        color: #ffffff;
+        border-color: var(--blue);
+      }
+
+      .btn:hover {
+        filter: brightness(0.98);
+      }
+
+      .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      .notice {
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #9a3412;
+        border-radius: 6px;
+        padding: 10px 12px;
+        line-height: 1.45;
+      }
+
+      .route-card {
+        border: 1px solid #c7d7ee;
+        background: #f7fbff;
+        border-radius: 6px;
+        padding: 12px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .route-card.blocked {
+        border-color: #fed7aa;
+        background: #fff7ed;
+      }
+
+      .route-card.ready {
+        border-color: #bbf7d0;
+        background: #f0fdf4;
+      }
+
+      .route-title {
+        font-weight: 750;
+      }
+
+      .route-note {
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .fit-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .tag-chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 3px 8px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: #ffffff;
+        color: #374151;
+        font-size: 12px;
+        line-height: 1.25;
+      }
+
+      .route-reasons {
+        margin: 0;
+        padding-left: 18px;
+        color: #374151;
+        line-height: 1.45;
+      }
+
+      .variant-prompt {
+        white-space: pre-wrap;
+        line-height: 1.5;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 12px;
+      }
+
+      .generation-review-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+        gap: 16px;
+        align-items: start;
+        margin-top: 12px;
+      }
+
+      .generated-pane {
+        min-width: 0;
+      }
+
+      .methodist-review {
+        border: 1px solid #c7d7ee;
+        background: #f7fbff;
+        border-radius: 6px;
+        padding: 12px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .methodist-review.compact {
+        background: #ffffff;
+      }
+
+      .review-title {
+        font-size: 15px;
+        font-weight: 750;
+        margin: 0;
+      }
+
+      .review-options {
+        display: grid;
+        gap: 8px;
+      }
+
+      .review-option {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        line-height: 1.35;
+      }
+
+      .review-option input {
+        flex: 0 0 auto;
+      }
+
+      .review-comment {
+        width: 100%;
+        min-height: 92px;
+        resize: vertical;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 9px 10px;
+        background: #ffffff;
+        color: var(--text);
+        line-height: 1.45;
+      }
+
+      .review-meta {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .answer-box {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        border-radius: 6px;
+        background: #ecfdf5;
+        border: 1px solid #bbf7d0;
+        color: #14532d;
+        font-weight: 750;
+        padding: 6px 10px;
+        white-space: pre-wrap;
+      }
+
+      .answer-detail {
+        margin-top: 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #f8fafc;
+        padding: 8px 10px;
+        line-height: 1.45;
+      }
+
+      .check-list {
+        display: grid;
+        gap: 7px;
+      }
+
+      .check-item {
+        display: grid;
+        grid-template-columns: 86px minmax(0, 1fr);
+        gap: 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 10px;
+        background: #f8fafc;
+      }
+
+      .check-status {
+        font-weight: 750;
+      }
+
+      .check-status.ok {
+        color: var(--green);
+      }
+
+      .check-status.fail {
+        color: var(--red);
+      }
+
+      .batch-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .variant-card {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #f8fafc;
+        padding: 10px 12px;
+      }
+
+      .variant-card summary {
+        cursor: pointer;
+        font-weight: 750;
+      }
+
+      .variant-card-body {
+        display: grid;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 980px) {
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .main {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+          max-height: 420px;
+        }
+
+        .meta-grid,
+        .two-columns,
+        .generation-review-grid,
+        .fit-details {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .topbar,
+        .source-status,
+        .header-line {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+
+        .file-input {
+          width: 100%;
+        }
+
+        .param-item {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">ВПР: вьюер спецификации</div>
+        </div>
+        <div class="source-status">
+          <span class="status-pill" id="sourceStatus">Данные не загружены</span>
+          <input
+            class="file-input"
+            id="fileInput"
+            type="file"
+            accept=".json,application/json"
+          />
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <input
+          class="control"
+          id="searchInput"
+          type="search"
+          placeholder="Поиск по номеру, теме, навыку"
+        />
+        <select class="select" id="gradeFilter">
+          <option value="all">Все классы</option>
+          <option value="7">7 класс</option>
+          <option value="8">8 класс</option>
+        </select>
+        <select class="select" id="groupFilter">
+          <option value="all">Все типы</option>
+        </select>
+        <select class="select" id="riskFilter">
+          <option value="all">Все риски</option>
+        </select>
+        <select class="select" id="sortSelect">
+          <option value="task">По номеру</option>
+          <option value="risk">По риску</option>
+          <option value="group">По типу</option>
+        </select>
+      </section>
+
+      <main class="main">
+        <aside class="sidebar">
+          <div class="stats" id="stats"></div>
+          <div class="task-list" id="taskList"></div>
+        </aside>
+        <section class="content" id="content">
+          <div class="empty">
+            Загрузите JSON-источник или откройте страницу через локальный сервер
+            из папки пакета.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="task_generator.js"></script>
+    <script>
+      const DEFAULT_JSON = "единый_источник_ВПР_7_8.json";
+      const riskOrder = { low: 1, medium: 2, high: 3, very_high: 4 };
+      const parameterTranslations = {
+        allowed_file_formats: "разрешенные форматы файла ответа",
+        allowed_map_family: "семейство допустимых карт или обстановок",
+        allowed_operations: "разрешенные операции в выражении или алгоритме",
+        allowed_tools: "разрешенные инструменты выполнения задания",
+        alphabet: "алфавит символов для кодирования",
+        alphabet_power: "мощность алфавита, то есть количество разных символов",
+        answer_options: "варианты ответа",
+        arrow_count: "количество стрелок на схеме",
+        base: "основание системы счисления",
+        base_path: "исходный путь к папке или файлу",
+        binary_operand_a: "первое двоичное число",
+        binary_operand_b: "второе двоичное число",
+        code_table: "таблица соответствия символов и кодовых слов",
+        color_name_dictionary: "словарь названий цветов",
+        commands: "набор команд исполнителя",
+        condition_expression: "условие в программе или логическом выражении",
+        constraints: "ограничения логической задачи",
+        context: "сюжетный контекст задания",
+        conversion_base: "основание для перевода единиц измерения",
+        cycle_requirement: "требование к количеству или типу циклов",
+        decode_direction: "направление декодирования, если оно важно",
+        device_dictionary: "словарь устройств и их категорий",
+        distractor_colors: "неправильные варианты цветов",
+        distractor_count: "количество неправильных вариантов",
+        distractor_patterns: "шаблоны неправильных вариантов",
+        domain_parts: "части домена сайта",
+        drive: "буква диска, например C:",
+        encoding_bits_per_symbol: "сколько бит занимает один символ в кодировке",
+        extension: "расширение файла",
+        extension_count: "количество расширений в задании",
+        extension_dictionary: "словарь расширений файлов и их типов",
+        file_name: "имя файла",
+        file_size: "размер файла",
+        file_type_labels: "названия типов файлов",
+        file_unit: "единица измерения размера файла",
+        fixed_wall_lengths: "фиксированные длины стен в задаче про Робота",
+        formatting_requirements: "требования к форматированию документа",
+        fragment_split_strategy: "правило разбиения строки на фрагменты",
+        grid_rules: "правила координатной сетки",
+        input_pairs: "пары входных значений для запуска программы",
+        intermediate_columns: "промежуточные столбцы таблицы истинности",
+        keywords: "ключевые слова для поиска в тексте",
+        layout_template: "шаблон расположения объектов",
+        left_base: "основание левой границы диапазона",
+        left_boundary: "левая граница диапазона",
+        logical_expression: "логическое выражение",
+        max_steps: "максимальное число команд или шагов",
+        message_length: "длина сообщения",
+        names: "список имен",
+        new_subfolder: "новая вложенная папка",
+        number_range: "диапазон чисел",
+        objects: "объекты, среди которых выбирается ответ",
+        operand_a: "первый операнд",
+        operand_b: "второй операнд",
+        operation: "арифметическая или логическая операция",
+        operation_type: "тип операции в условии",
+        option_base: "система счисления вариантов ответа",
+        option_count: "количество вариантов или элементов",
+        option_order: "порядок вариантов на экране",
+        paragraph_styles: "параметры форматирования абзаца",
+        paragraph_text: "текст абзаца",
+        path_parts: "части пути к файлу или папке",
+        predicates: "проверяемые свойства объектов",
+        property_options: "список свойств, из которых выбирает ученик",
+        protocol: "протокол адреса, например http или https",
+        repeat_count: "количество повторений цикла",
+        rgb_value: "значение цвета в модели RGB",
+        right_base: "основание правой границы диапазона",
+        right_boundary: "правая граница диапазона",
+        robot_start: "начальное положение Робота",
+        robot_start_rule: "правило начального положения Робота",
+        row_order: "порядок строк в таблице",
+        search_question: "поисковый вопрос к тексту",
+        shape_count: "количество фигур",
+        shift_commands: "команды смещения исполнителя",
+        source_base: "исходная система счисления",
+        source_message: "исходное сообщение до кодирования",
+        source_number: "исходное число",
+        source_text: "исходный текст для документа",
+        speed_unit: "единица измерения скорости передачи",
+        speed_value: "значение скорости передачи",
+        start_heading: "начальное направление исполнителя",
+        start_position: "начальная позиция исполнителя",
+        start_value: "начальное число",
+        storage_size: "объем носителя",
+        storage_unit: "единица измерения объема носителя",
+        surnames: "список фамилий",
+        symbol_count: "количество символов",
+        table_data: "данные таблицы",
+        tail_commands: "команды после цикла",
+        target_answer: "целевой правильный ответ",
+        target_base: "целевая система счисления",
+        target_category: "категория, которую нужно выбрать",
+        target_cell_rule: "правило выбора клеток, которые нужно закрасить",
+        target_cells: "целевые клетки для закрашивания",
+        target_output: "нужный вывод программы, например YES или NO",
+        target_size_unit: "единица измерения ответа по объему",
+        target_unit: "единица измерения ответа",
+        target_value: "целевое число",
+        text: "текст задания или фрагмент текста",
+        text_corpus: "текстовый корпус или файл для поиска",
+        text_fragments: "текстовые подписи или фрагменты",
+        time_unit: "единица измерения времени",
+        time_value: "значение времени",
+        truth_target: "нужно выбрать истинное или ложное значение",
+        turtle_program: "программа исполнителя Черепаха",
+        type_order: "порядок типов в списке",
+        variables: "переменные логического выражения",
+        wall_schema: "схема стен в задаче про Робота",
+      };
+
+      const state = {
+        source: null,
+        tasks: [],
+        filtered: [],
+        selectedId: null,
+        generatedByTask: {},
+        generatedBatchByTask: {},
+        handoffByTask: {},
+      };
+
+      const els = {
+        sourceStatus: document.getElementById("sourceStatus"),
+        fileInput: document.getElementById("fileInput"),
+        searchInput: document.getElementById("searchInput"),
+        gradeFilter: document.getElementById("gradeFilter"),
+        groupFilter: document.getElementById("groupFilter"),
+        riskFilter: document.getElementById("riskFilter"),
+        sortSelect: document.getElementById("sortSelect"),
+        stats: document.getElementById("stats"),
+        taskList: document.getElementById("taskList"),
+        content: document.getElementById("content"),
+      };
+
+      init();
+
+      async function init() {
+        bindControls();
+        await loadDefaultJson();
+      }
+
+      function bindControls() {
+        [
+          els.searchInput,
+          els.gradeFilter,
+          els.groupFilter,
+          els.riskFilter,
+          els.sortSelect,
+        ].forEach((el) => el.addEventListener("input", applyFilters));
+
+        els.fileInput.addEventListener("change", async (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          try {
+            const text = await file.text();
+            const json = JSON.parse(text);
+            setSource(json, file.name);
+          } catch (error) {
+            showError(`Не удалось прочитать JSON: ${error.message}`);
+          }
+        });
+      }
+
+      async function loadDefaultJson() {
+        try {
+          const response = await fetch(DEFAULT_JSON, { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const json = await response.json();
+          setSource(json, DEFAULT_JSON);
+        } catch (error) {
+          els.sourceStatus.textContent = "Ожидается выбор JSON";
+          renderStats([]);
+          renderTaskList([]);
+        }
+      }
+
+      function setSource(json, label) {
+        if (!json || !Array.isArray(json.tasks)) {
+          showError("В JSON не найден массив tasks.");
+          return;
+        }
+
+        state.source = json;
+        state.tasks = json.tasks;
+        state.selectedId = json.tasks[0] ? json.tasks[0].task_id : null;
+
+        els.sourceStatus.textContent = `${label}: ${json.tasks.length} заданий`;
+        hydrateFilters(json.tasks);
+        applyFilters();
+      }
+
+      function hydrateFilters(tasks) {
+        const groups = unique(tasks.map((task) => task.generation_group));
+        const risks = unique(tasks.map((task) => task.risk));
+
+        fillSelect(els.groupFilter, "Все типы", groups);
+        fillSelect(els.riskFilter, "Все риски", risks);
+      }
+
+      function fillSelect(select, allLabel, values) {
+        const current = select.value;
+        select.innerHTML = "";
+        const all = document.createElement("option");
+        all.value = "all";
+        all.textContent = allLabel;
+        select.appendChild(all);
+
+        values.forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+
+        select.value = values.includes(current) ? current : "all";
+      }
+
+      function applyFilters() {
+        const query = els.searchInput.value.trim().toLowerCase();
+        const grade = els.gradeFilter.value;
+        const group = els.groupFilter.value;
+        const risk = els.riskFilter.value;
+        const sort = els.sortSelect.value;
+
+        let tasks = state.tasks.filter((task) => {
+          const haystack = [
+            task.task_id,
+            task.official_topic,
+            task.checked_skill,
+            task.demo_example_summary,
+            task.generation_group,
+            task.risk,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+          return (
+            (!query || haystack.includes(query)) &&
+            (grade === "all" || String(task.grade) === grade) &&
+            (group === "all" || task.generation_group === group) &&
+            (risk === "all" || task.risk === risk)
+          );
+        });
+
+        tasks.sort((a, b) => compareTasks(a, b, sort));
+        state.filtered = tasks;
+
+        if (!tasks.some((task) => task.task_id === state.selectedId)) {
+          state.selectedId = tasks[0] ? tasks[0].task_id : null;
+        }
+
+        renderStats(tasks);
+        renderTaskList(tasks);
+        renderSelectedTask();
+      }
+
+      function compareTasks(a, b, sort) {
+        if (sort === "risk") {
+          return (
+            (riskOrder[a.risk] || 99) - (riskOrder[b.risk] || 99) ||
+            compareTaskId(a.task_id, b.task_id)
+          );
+        }
+
+        if (sort === "group") {
+          return (
+            String(a.generation_group).localeCompare(
+              String(b.generation_group),
+              "ru",
+            ) || compareTaskId(a.task_id, b.task_id)
+          );
+        }
+
+        return compareTaskId(a.task_id, b.task_id);
+      }
+
+      function compareTaskId(a, b) {
+        const pa = String(a).split(".").map(Number);
+        const pb = String(b).split(".").map(Number);
+        for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+          const diff = (pa[i] || 0) - (pb[i] || 0);
+          if (diff !== 0) return diff;
+        }
+        return String(a).localeCompare(String(b), "ru");
+      }
+
+      function renderStats(tasks) {
+        const total = tasks.length;
+        const low = tasks.filter((task) => task.risk === "low").length;
+        const withSpec = tasks.filter((task) => task.generation_spec).length;
+        const groups = unique(tasks.map((task) => task.generation_group)).length;
+
+        els.stats.innerHTML = [
+          statHtml(total, "в выборке"),
+          statHtml(low, "низкий риск"),
+          statHtml(withSpec, "со спецификацией"),
+          statHtml(groups, "типов генерации"),
+        ].join("");
+      }
+
+      function statHtml(value, label) {
+        return `
+          <div class="stat">
+            <div class="stat-value">${escapeHtml(value)}</div>
+            <div class="stat-label">${escapeHtml(label)}</div>
+          </div>
+        `;
+      }
+
+      function renderTaskList(tasks) {
+        if (!tasks.length) {
+          els.taskList.innerHTML = `<div class="empty">Нет заданий по текущим фильтрам.</div>`;
+          return;
+        }
+
+        els.taskList.innerHTML = tasks
+          .map((task) => {
+            const active = task.task_id === state.selectedId ? " active" : "";
+            return `
+              <button class="task-item${active}" data-task-id="${escapeAttr(task.task_id)}">
+                <div class="task-row">
+                  <span class="task-id">${escapeHtml(task.task_id)}</span>
+                  <span class="badges">
+                    ${badge(task.generation_group, "group")}
+                    ${badge(task.risk, `risk-${task.risk}`)}
+                  </span>
+                </div>
+                <div class="task-topic">${escapeHtml(task.demo_example_summary || task.official_topic || "")}</div>
+              </button>
+            `;
+          })
+          .join("");
+
+        els.taskList.querySelectorAll(".task-item").forEach((button) => {
+          button.addEventListener("click", () => {
+            state.selectedId = button.dataset.taskId;
+            renderTaskList(state.filtered);
+            renderSelectedTask();
+          });
+        });
+      }
+
+      function renderSelectedTask() {
+        const task = state.filtered.find((item) => item.task_id === state.selectedId);
+        if (!task) {
+          els.content.innerHTML = `<div class="empty">Выберите задание из списка.</div>`;
+          return;
+        }
+
+        const generated = state.generatedByTask[task.task_id] || null;
+        const generatedBatch = state.generatedBatchByTask[task.task_id] || null;
+        const route = resolveGenerationRoute(task);
+
+        els.content.innerHTML = `
+          <article class="detail">
+            <header class="detail-header">
+              <div class="header-line">
+                <div>
+                  <h1 class="title">Задание ${escapeHtml(task.task_id)}</h1>
+                  <div class="subtitle">${escapeHtml(task.official_topic || "")}</div>
+                </div>
+                <div class="badges">
+                  ${badge(task.generation_group, "group")}
+                  ${badge(task.risk, `risk-${task.risk}`)}
+                </div>
+              </div>
+              <div class="meta-grid">
+                ${meta("Класс", task.grade)}
+                ${meta("Часть", task.part)}
+                ${meta("Формат", task.response_type || task.answer_format)}
+                ${meta("Группа", task.generation_group)}
+                ${meta("Риск", task.risk)}
+              </div>
+              <div class="actions">
+                <button class="btn primary" id="generateVariantBtn">Сгенерировать вариант</button>
+                <span class="batch-label">Кол-во</span>
+                <input
+                  class="batch-control"
+                  id="batchCountInput"
+                  type="number"
+                  min="1"
+                  max="200"
+                  step="1"
+                  value="${escapeAttr(generatedBatch ? generatedBatch.requested_count : 5)}"
+                  title="Количество вариантов в пакете"
+                />
+                <button class="btn primary" id="generateBatchBtn">Сформировать пакет</button>
+                <button class="btn" id="downloadVariantBtn" ${generated ? "" : "disabled"}>Скачать результат</button>
+                <button class="btn" id="downloadBatchBtn" ${generatedBatch ? "" : "disabled"}>Скачать пакет</button>
+              </div>
+            </header>
+
+            ${noticeForTask(task)}
+            ${renderGenerationRoute(task, route)}
+
+            ${renderGeneratedVariant(generated)}
+            ${renderGeneratedBatch(generatedBatch)}
+
+            ${renderReferenceTask(task)}
+            ${renderGenerationRequirements(task.generation_requirements)}
+
+            <section class="section">
+              <h2 class="section-title">Границы размножения</h2>
+              <div class="two-columns">
+                <div>
+                  <div class="field-label">Можно менять</div>
+                  ${list(task.mutable_elements)}
+                </div>
+                <div>
+                  <div class="field-label">Нельзя менять</div>
+                  ${list(task.immutable_elements)}
+                </div>
+              </div>
+            </section>
+
+            ${renderGenerationSpec(task.generation_spec)}
+
+            <section class="section">
+              <div class="header-line">
+                <h2 class="section-title">JSON записи</h2>
+                <div class="actions">
+                  <button class="btn primary" id="copyJsonBtn">Копировать JSON</button>
+                </div>
+              </div>
+              <pre class="json-box">${escapeHtml(JSON.stringify(task, null, 2))}</pre>
+            </section>
+          </article>
+        `;
+
+        const copyButton = document.getElementById("copyJsonBtn");
+        copyButton.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(JSON.stringify(task, null, 2));
+          copyButton.textContent = "Скопировано";
+          setTimeout(() => {
+            copyButton.textContent = "Копировать JSON";
+          }, 1200);
+        });
+
+        document
+          .getElementById("generateVariantBtn")
+          .addEventListener("click", () => {
+            state.generatedByTask[task.task_id] = ensureReview(generateVariant(task));
+            renderSelectedTask();
+          });
+
+        document
+          .getElementById("generateBatchBtn")
+          .addEventListener("click", () => {
+            const input = document.getElementById("batchCountInput");
+            const rawCount = Number(input.value);
+            const count = Number.isFinite(rawCount)
+              ? Math.max(1, Math.min(200, Math.trunc(rawCount)))
+              : 20;
+            input.value = String(count);
+            const batch = ensureBatchReviews(generateBatchForTask(task, count));
+            state.generatedBatchByTask[task.task_id] = batch;
+            if (batch.variants && batch.variants[0]) {
+              state.generatedByTask[task.task_id] = ensureReview(batch.variants[0]);
+            }
+            renderSelectedTask();
+          });
+
+        document
+          .getElementById("downloadVariantBtn")
+          .addEventListener("click", () => {
+            const variant = state.generatedByTask[task.task_id];
+            if (variant) downloadJson(buildVariantExport(variant), `variant_${task.task_id}.json`);
+          });
+
+        document
+          .getElementById("downloadBatchBtn")
+          .addEventListener("click", () => {
+            const batch = state.generatedBatchByTask[task.task_id];
+            if (batch) {
+              downloadJson(buildBatchExport(batch), `batch_${task.task_id}_${batch.requested_count}.json`);
+            }
+          });
+
+        bindReviewControls(task);
+        bindRouteControls(task, route);
+      }
+
+      function resolveGenerationRoute(task) {
+        const explicitRoute = task.generation_route || task.generation_mode || null;
+        const supported = isGeneratorAvailable(task.task_id);
+
+        if (explicitRoute) {
+          return routeFromKey(explicitRoute, supported);
+        }
+
+        if (supported) {
+          return {
+            key: "deterministic_ready",
+            label: "Генерируем встроенным генератором",
+            className: "ready",
+            canHandoff: false,
+            note:
+              "Для этого задания есть подключенный детерминированный генератор. Результат сразу попадает в общий блок ревью методиста.",
+            nextStep: "Нажмите «Сгенерировать вариант» или «Сформировать пакет».",
+          };
+        }
+
+        if (task.generation_group === "manual_check" || ["high", "very_high"].includes(task.risk)) {
+          return {
+            key: "not_now",
+            label: "Не генерируем в текущем контуре",
+            className: "blocked",
+            canHandoff: true,
+            note:
+              "Задание требует ручной методической спецификации, отдельного решателя или визуального симулятора. Его можно передать в методистский контур как задание на разбор.",
+            nextStep: "Подготовить форму методистского контура для методиста/LLM.",
+          };
+        }
+
+        return {
+          key: "llm_assisted",
+          label: "Нужен методистский контур",
+          className: "",
+          canHandoff: true,
+          note:
+            "Встроенный генератор для этого задания не подключен. В методистский контур нужно передать эталон, ограничения, слоты и правила проверки.",
+          nextStep: "Открыть форму методистского контура и передать туда JSON-задание.",
+        };
+      }
+
+      function routeFromKey(key, supported) {
+        if (key === "deterministic" || key === "deterministic_ready") {
+          return {
+            key: "deterministic_ready",
+            label: supported ? "Генерируем встроенным генератором" : "Детерминированный маршрут не подключен",
+            className: supported ? "ready" : "blocked",
+            canHandoff: !supported,
+            note: supported
+              ? "Для этого задания есть подключенный детерминированный генератор."
+              : "В JSON указан детерминированный маршрут, но генератор для task_id пока не найден.",
+            nextStep: supported ? "Запустить генератор." : "Передать на доработку генератора.",
+          };
+        }
+
+        if (key === "llm" || key === "llm_assisted") {
+          return {
+            key: "llm_assisted",
+            label: "Нужен методистский контур",
+            className: "",
+            canHandoff: true,
+            note: "Маршрут явно размечен как LLM-assisted.",
+            nextStep: "Открыть форму методистского контура.",
+          };
+        }
+
+        return {
+          key: "not_now",
+          label: "Не генерируем в текущем контуре",
+          className: "blocked",
+          canHandoff: true,
+          note: "Маршрут явно размечен как не готовый к текущей генерации.",
+          nextStep: "Передать на методический разбор.",
+        };
+      }
+
+      function isGeneratorAvailable(taskId) {
+        if (
+          window.VprTaskGenerator &&
+          Array.isArray(window.VprTaskGenerator.SUPPORTED_TASK_IDS)
+        ) {
+          return window.VprTaskGenerator.SUPPORTED_TASK_IDS.includes(taskId);
+        }
+        return Object.prototype.hasOwnProperty.call(variantGenerators, taskId);
+      }
+
+      function renderGenerationRoute(task, route) {
+        return `
+          <section class="section">
+            <div class="route-card ${escapeAttr(route.className)}">
+              <div class="header-line">
+                <div>
+                  <div class="field-label">Маршрут генерации</div>
+                  <div class="route-title">${escapeHtml(route.label)}</div>
+                </div>
+                <div class="badges">
+                  ${badge(route.key, route.key === "deterministic_ready" ? "risk-low" : route.key === "not_now" ? "risk-high" : "risk-medium")}
+                </div>
+              </div>
+              <div class="route-note">${escapeHtml(route.note)}</div>
+              ${renderGenerationFit(task.generation_fit)}
+              ${renderGenerationComplexityReasons(task, route)}
+              <div class="route-note">${escapeHtml(route.nextStep)}</div>
+              ${
+                route.canHandoff
+                  ? `<div class="actions" style="justify-content:flex-start">
+                      <button class="btn primary" id="openHandoffBtn">Перейти во второй контур</button>
+                      <button class="btn" id="downloadHandoffBtn">Скачать задание для второго контура</button>
+                    </div>`
+                  : ""
+              }
+            </div>
+          </section>
+        `;
+      }
+
+      function renderGenerationFit(fit) {
+        if (!fit || typeof fit !== "object") return "";
+        const tags = asArray(fit.complexity_tags);
+        const needed = asArray(fit.needed_for_safe_generation);
+
+        return `
+          <div>
+            <div class="field-label">Пригодность для генерации</div>
+            <div class="meta-grid">
+              ${meta("Фиксированный шаблон", yesNo(fit.has_fixed_template))}
+              ${meta("Разрешенные поля замены", yesNo(fit.has_allowed_slots))}
+              ${meta("Ответ считается кодом", yesNo(fit.answer_computed_by_code))}
+              ${meta("Однозначный эталон", yesNo(fit.has_unambiguous_answer))}
+            </div>
+            ${fit.fit_conclusion ? `
+              <div class="field" style="margin-top: 12px">
+                <div class="field-label">Вывод</div>
+                <div class="field-value">${escapeHtml(fit.fit_conclusion)}</div>
+              </div>
+            ` : ""}
+            ${fit.cannot_generate_reason ? `
+              <div class="field">
+                <div class="field-label">Почему сложно генерировать</div>
+                <div class="field-value">${escapeHtml(fit.cannot_generate_reason)}</div>
+              </div>
+            ` : ""}
+            ${tags.length || needed.length ? `
+              <div class="fit-details">
+                ${tags.length ? `
+                  <div>
+                    <div class="field-label">${fit.cannot_generate_reason ? "Метки сложности" : "Метки генерации"}</div>
+                    <div class="tag-list">
+                      ${tags.map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+                ${needed.length ? `
+                  <div>
+                    <div class="field-label">Что нужно для безопасной генерации</div>
+                    ${list(needed)}
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function renderGenerationComplexityReasons(task, route) {
+        const reasons = generationComplexityReasons(task, route);
+        if (!reasons.length) return "";
+        return `
+          <div>
+            <div class="field-label">Почему сложно генерировать</div>
+            <ul class="route-reasons">
+              ${reasons.map((reason) => `<li>${escapeHtml(reason)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      function generationComplexityReasons(task, route) {
+        if (route.key === "deterministic_ready") return [];
+        if (task.generation_fit?.cannot_generate_reason || asArray(task.generation_fit?.complexity_tags).length) {
+          return [];
+        }
+
+        const requirements = task.generation_requirements || {};
+        const spec = task.generation_spec || {};
+        const structure = requirements.answer_structure || {};
+        const fit = task.generation_fit || {};
+        const reasons = [
+          ...asArray(task.generation_blockers),
+          ...asArray(task.generation_risk_reason),
+        ];
+        const answerFormat = `${task.answer_format || ""} ${task.response_type || ""}`.toLowerCase();
+
+        if (fit.has_fixed_template === false) {
+          reasons.push("нет явно зафиксированного шаблона задания");
+        }
+        if (fit.has_allowed_slots === false) {
+          reasons.push("нет явно разрешенных полей для замены");
+        }
+        if (fit.answer_computed_by_code === false) {
+          reasons.push("ответ пока не считается встроенным генератором");
+        }
+        if (fit.has_unambiguous_answer === false) {
+          reasons.push("нет одного однозначного краткого эталонного ответа");
+        }
+
+        if (task.risk === "high" || task.risk === "very_high") {
+          reasons.push("высокий риск: результат требует отдельной проверки");
+        }
+
+        if (task.generation_group === "manual_check") {
+          reasons.push("ручная проверка: результат нельзя надежно оценить простым генератором");
+        } else if (task.generation_group === "simulator") {
+          reasons.push("нужен симулятор или исполнитель для проверки результата");
+        } else if (task.generation_group === "solver") {
+          reasons.push("нужен решатель, который докажет правильность ответа");
+        }
+
+        if (answerFormat.includes("файл") || task.response_type === "file_upload") {
+          reasons.push("ответом является файл, а не короткая строка");
+        }
+
+        if (requirements.answer_kind === "criteria_based_file" || task.official_answer?.type === "criteria_based") {
+          reasons.push("нет единственного краткого ответа: оценка идет по критериям");
+        }
+
+        const answerAlgorithm = `${spec.answer_algorithm || ""}`.toLowerCase();
+        if (answerAlgorithm.includes("симулятор")) {
+          reasons.push("проверка требует симулятора");
+        }
+        if (answerAlgorithm.includes("анализ файла") || answerAlgorithm.includes("документ")) {
+          reasons.push("проверка требует анализа файла документа");
+        }
+
+        const validationFocus = Array.isArray(requirements.validation_focus)
+          ? requirements.validation_focus.join("; ").toLowerCase()
+          : "";
+        if (validationFocus.includes("нет единственного краткого ответа")) {
+          reasons.push("нет единственного краткого ответа");
+        }
+        if (validationFocus.includes("форматирование")) {
+          reasons.push("проверяется оформление, а не только текст ответа");
+        }
+        if (validationFocus.includes("закрашенные клетки") || validationFocus.includes("разрушение")) {
+          reasons.push("надо проверять поведение исполнителя и целевые клетки");
+        }
+
+        if (structure.has_options === false && route.key !== "deterministic_ready") {
+          reasons.push("нет вариантов ответа, которые можно проверить простой сверкой");
+        }
+
+        return unique(reasons).slice(0, 4);
+      }
+
+      function bindRouteControls(task, route) {
+        const openButton = document.getElementById("openHandoffBtn");
+        const downloadButton = document.getElementById("downloadHandoffBtn");
+
+        if (openButton) {
+          openButton.addEventListener("click", () => {
+            const payload = buildHandoffPayload(task, route);
+            state.handoffByTask[task.task_id] = payload;
+            window.localStorage.setItem("vpr_generation_handoff", JSON.stringify(payload));
+            window.open("methodist_viewer/viewer.html", "_blank");
+          });
+        }
+
+        if (downloadButton) {
+          downloadButton.addEventListener("click", () => {
+            const payload = buildHandoffPayload(task, route);
+            state.handoffByTask[task.task_id] = payload;
+            downloadJson(payload, `handoff_${task.task_id}_${route.key}.json`);
+          });
+        }
+      }
+
+      function buildHandoffPayload(task, route) {
+        const spec = task.generation_spec || {};
+        return {
+          schema_version: "vpr_generation_handoff_v1",
+          created_at: new Date().toISOString(),
+          source_app: "viewer-router",
+          route: {
+            key: route.key,
+            label: route.label,
+            note: route.note,
+            next_step: route.nextStep,
+          },
+          task: {
+            task_id: task.task_id,
+            grade: task.grade,
+            part: task.part,
+            official_topic: task.official_topic,
+            checked_skill: task.checked_skill,
+            response_type: task.response_type,
+            answer_format: task.answer_format,
+            generation_group: task.generation_group,
+            risk: task.risk,
+            demo_example_summary: task.demo_example_summary,
+            demo_example: task.demo_example,
+            official_answer: task.official_answer || null,
+          },
+          boundaries: {
+            mutable_elements: task.mutable_elements || [],
+            immutable_elements: task.immutable_elements || [],
+          },
+          generation_requirements: task.generation_requirements || null,
+          generation_spec: task.generation_spec || null,
+          llm_contract: {
+            allowed:
+              spec.llm_allowed ||
+              "LLM может заполнять только смысловые слоты, не меняя проверяемый навык и формат ответа.",
+            forbidden:
+              spec.llm_forbidden ||
+              "LLM нельзя менять тип задания, формат ответа, эталонный навык и считать ответ без проверки валидатором.",
+            generator_must_validate: [
+              "сохранен проверяемый навык",
+              "сохранен формат ответа ВПР",
+              "эталонный ответ рассчитан или проверен кодом/валидатором",
+              "нет дублей и неоднозначных ответов",
+            ],
+          },
+          review: createDefaultReview(),
+        };
+      }
+
+      function renderReferenceTask(task) {
+        return `
+          <section class="section">
+            <h2 class="section-title">Эталонная задача</h2>
+            <div class="field">
+              <div class="field-label">Проверяемый навык</div>
+              <div class="field-value">${escapeHtml(task.checked_skill || "")}</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Формат ответа</div>
+              <div class="field-value">${escapeHtml(task.answer_format || task.response_type || "")}</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Эталонный ответ</div>
+              ${renderOfficialAnswerBlock(task.official_answer)}
+            </div>
+            <div class="field">
+              <div class="field-label">Демо-пример</div>
+              <div class="demo">${escapeHtml(task.demo_example || "")}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderGeneratedVariant(variant) {
+        if (!variant) {
+          return `
+            <section class="section">
+              <h2 class="section-title">Сгенерированный вариант</h2>
+              <div class="empty">Нажмите "Сгенерировать вариант", чтобы получить пробный вариант задания.</div>
+            </section>
+          `;
+        }
+
+        ensureReview(variant);
+
+        return `
+          <section class="section">
+            <div class="header-line">
+              <h2 class="section-title">Сгенерированный вариант</h2>
+              <div class="badges">
+                ${badge(variant.supported ? "generated" : "not_supported", variant.supported ? "risk-low" : "risk-high")}
+              </div>
+            </div>
+            <div class="generation-review-grid">
+              <div class="generated-pane">
+                <div class="meta-grid">
+                  ${meta("Seed", variant.seed)}
+                  ${meta("Статус", variant.supported ? "готов" : "не подключён")}
+                  ${meta("Формат", variant.answer_format)}
+                  ${meta("Валидность", variant.validation.valid ? "valid" : "invalid")}
+                  ${meta("Время", variant.generated_at)}
+                </div>
+                <div class="field" style="margin-top: 12px">
+                  <div class="field-label">Текст варианта</div>
+                  <div class="variant-prompt">${escapeHtml(variant.prompt || "")}</div>
+                </div>
+                ${variant.choices ? renderChoices(variant.choices) : ""}
+                <div class="field">
+                  <div class="field-label">Правильный ответ</div>
+                  ${renderAnswerBlock(variant.answer, variant.choices)}
+                </div>
+                <div class="field">
+                  <div class="field-label">Проверки</div>
+                  ${renderChecks(variant.validation.checks)}
+                </div>
+              </div>
+              ${renderMethodistReview(variant, "single")}
+            </div>
+            <div class="field">
+              <div class="field-label">JSON результата</div>
+              <pre class="json-box" id="variantJsonBox">${escapeHtml(JSON.stringify(variant, null, 2))}</pre>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderGeneratedBatch(batch) {
+        if (!batch) return "";
+
+        const variants = Array.isArray(batch.variants) ? batch.variants : [];
+
+        return `
+          <section class="section">
+            <div class="header-line">
+              <h2 class="section-title">Пакет генерации</h2>
+              <div class="badges">
+                ${badge(batch.supported === false ? "not_supported" : "batch", batch.supported === false ? "risk-high" : "risk-low")}
+              </div>
+            </div>
+            <div class="meta-grid">
+              ${meta("Запрошено", batch.requested_count)}
+              ${meta("Получено", batch.produced_count)}
+              ${meta("Отбраковано", batch.rejected_count)}
+              ${meta("Валидных", batch.summary ? batch.summary.valid_count : "")}
+              ${meta("Время", batch.generated_at)}
+            </div>
+            <div class="field" style="margin-top: 12px">
+              <div class="field-label">Примеры</div>
+              ${
+                variants.length
+                  ? `<div class="batch-list">${variants.map(renderBatchVariant).join("")}</div>`
+                  : `<div class="empty">Пакет не сформирован: для задания нет подключённого генератора или все варианты отбракованы.</div>`
+              }
+            </div>
+          </section>
+        `;
+      }
+
+      function renderBatchVariant(variant, index) {
+        ensureReview(variant);
+
+        const choices = Array.isArray(variant.choices) && variant.choices.length
+          ? `<ol>${variant.choices.map((choice) => `<li>${escapeHtml(choice)}</li>`).join("")}</ol>`
+          : "";
+
+        return `
+          <details class="variant-card" ${index === 0 ? "open" : ""}>
+            <summary>Пример ${index + 1}: ответ ${escapeHtml(variant.answer ?? "нет")}</summary>
+            <div class="variant-card-body">
+              <div class="variant-prompt">${escapeHtml(variant.prompt || "")}</div>
+              ${choices}
+              <div>
+                <span class="field-label">Seed</span>
+                <span class="field-value">${escapeHtml(variant.seed)}</span>
+              </div>
+              ${renderMethodistReview(variant, "batch", index)}
+            </div>
+          </details>
+        `;
+      }
+
+      function renderMethodistReview(variant, scope, index = null) {
+        const review = ensureReview(variant).review;
+        const scopeAttrs =
+          scope === "batch"
+            ? `data-review-scope="batch" data-review-index="${escapeAttr(index)}"`
+            : `data-review-scope="single"`;
+        const name =
+          scope === "batch" ? `review-status-batch-${index}` : "review-status-single";
+        const compact = scope === "batch" ? " compact" : "";
+
+        return `
+          <aside class="methodist-review${compact}">
+            <h3 class="review-title">Ревью методиста</h3>
+            <div class="review-options">
+              ${reviewStatusOption(name, scopeAttrs, "needs_review", "Требует проверки", review.status)}
+              ${reviewStatusOption(name, scopeAttrs, "accepted", "Принято", review.status)}
+              ${reviewStatusOption(name, scopeAttrs, "rejected", "Брак", review.status)}
+            </div>
+            <label>
+              <div class="field-label">Комментарий методиста</div>
+              <textarea
+                class="review-comment"
+                ${scopeAttrs}
+                data-review-comment
+                placeholder="Коротко: что хорошо, что исправить или почему вариант ушел в брак."
+              >${escapeHtml(review.comment || "")}</textarea>
+            </label>
+            <div class="review-meta">
+              Статус: ${escapeHtml(reviewStatusLabel(review.status))}${review.reviewed_at ? ` • ${escapeHtml(review.reviewed_at)}` : ""}
+            </div>
+          </aside>
+        `;
+      }
+
+      function reviewStatusOption(name, scopeAttrs, value, label, current) {
+        return `
+          <label class="review-option">
+            <input
+              type="radio"
+              name="${escapeAttr(name)}"
+              value="${escapeAttr(value)}"
+              ${scopeAttrs}
+              data-review-status
+              ${current === value ? "checked" : ""}
+            />
+            <span>${escapeHtml(label)}</span>
+          </label>
+        `;
+      }
+
+      function createDefaultReview() {
+        return {
+          status: "needs_review",
+          status_label: reviewStatusLabel("needs_review"),
+          comment: "",
+          reviewer_role: "methodist",
+          reviewed_at: null,
+        };
+      }
+
+      function ensureReview(variant) {
+        if (!variant) return variant;
+        if (!variant.review || typeof variant.review !== "object") {
+          variant.review = createDefaultReview();
+        }
+        if (!variant.review.status) {
+          variant.review.status = "needs_review";
+        }
+        variant.review.status_label = reviewStatusLabel(variant.review.status);
+        if (!("comment" in variant.review)) {
+          variant.review.comment = "";
+        }
+        if (!("reviewer_role" in variant.review)) {
+          variant.review.reviewer_role = "methodist";
+        }
+        if (!("reviewed_at" in variant.review)) {
+          variant.review.reviewed_at = null;
+        }
+        return variant;
+      }
+
+      function ensureBatchReviews(batch) {
+        if (!batch || !Array.isArray(batch.variants)) return batch;
+        batch.variants.forEach(ensureReview);
+        return batch;
+      }
+
+      function buildVariantExport(variant) {
+        const payload = cloneJson(ensureReview(variant));
+        payload.review_exported_at = new Date().toISOString();
+        return payload;
+      }
+
+      function buildBatchExport(batch) {
+        const prepared = ensureBatchReviews(batch);
+        const payload = cloneJson(prepared);
+        const variants = Array.isArray(payload.variants) ? payload.variants : [];
+        payload.review_exported_at = new Date().toISOString();
+        payload.review_summary = buildReviewSummary(variants);
+        return payload;
+      }
+
+      function buildReviewSummary(variants) {
+        const initial = {
+          total: variants.length,
+          status_counts: {
+            needs_review: 0,
+            accepted: 0,
+            rejected: 0,
+          },
+          comment_count: 0,
+          comments: [],
+        };
+
+        return variants.reduce((summary, variant, index) => {
+          ensureReview(variant);
+          const status = variant.review.status || "needs_review";
+          if (!Object.prototype.hasOwnProperty.call(summary.status_counts, status)) {
+            summary.status_counts[status] = 0;
+          }
+          summary.status_counts[status] += 1;
+
+          const comment = (variant.review.comment || "").trim();
+          if (comment) {
+            summary.comment_count += 1;
+          }
+
+          summary.comments.push({
+            index: index + 1,
+            variant_id: variant.variant_id || null,
+            task_id: variant.task_id || null,
+            seed: variant.seed || null,
+            status,
+            status_label: reviewStatusLabel(status),
+            comment,
+            reviewed_at: variant.review.reviewed_at || null,
+          });
+
+          return summary;
+        }, initial);
+      }
+
+      function cloneJson(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function reviewStatusLabel(status) {
+        const labels = {
+          needs_review: "Требует проверки",
+          accepted: "Принято",
+          rejected: "Брак",
+        };
+        return labels[status] || "Требует проверки";
+      }
+
+      function bindReviewControls(task) {
+        document.querySelectorAll("[data-review-status]").forEach((input) => {
+          input.addEventListener("change", () => {
+            const variant = resolveReviewTarget(task, input);
+            if (!variant) return;
+            updateReview(variant, { status: input.value });
+            renderSelectedTask();
+          });
+        });
+
+        document.querySelectorAll("[data-review-comment]").forEach((textarea) => {
+          textarea.addEventListener("input", () => {
+            const variant = resolveReviewTarget(task, textarea);
+            if (!variant) return;
+            updateReview(variant, { comment: textarea.value });
+            updateVariantJsonPreview(task);
+          });
+        });
+      }
+
+      function resolveReviewTarget(task, element) {
+        const scope = element.dataset.reviewScope;
+        if (scope === "single") {
+          return state.generatedByTask[task.task_id] || null;
+        }
+        if (scope === "batch") {
+          const batch = state.generatedBatchByTask[task.task_id];
+          const index = Number(element.dataset.reviewIndex);
+          return batch && Array.isArray(batch.variants) ? batch.variants[index] || null : null;
+        }
+        return null;
+      }
+
+      function updateReview(variant, updates) {
+        ensureReview(variant);
+        if (Object.prototype.hasOwnProperty.call(updates, "status")) {
+          variant.review.status = updates.status || "needs_review";
+          variant.review.status_label = reviewStatusLabel(variant.review.status);
+          variant.review.reviewed_at = new Date().toISOString();
+        }
+        if (Object.prototype.hasOwnProperty.call(updates, "comment")) {
+          variant.review.comment = updates.comment || "";
+          if (!variant.review.reviewed_at) {
+            variant.review.reviewed_at = new Date().toISOString();
+          }
+        }
+      }
+
+      function updateVariantJsonPreview(task) {
+        const box = document.getElementById("variantJsonBox");
+        const variant = state.generatedByTask[task.task_id];
+        if (box && variant) {
+          box.textContent = JSON.stringify(variant, null, 2);
+        }
+      }
+
+      function renderChoices(choices) {
+        return `
+          <div class="field">
+            <div class="field-label">Варианты ответа</div>
+            <ol>
+              ${choices.map((choice) => `<li>${escapeHtml(choice)}</li>`).join("")}
+            </ol>
+          </div>
+        `;
+      }
+
+      function renderAnswerBlock(answer, choices) {
+        const value = answer ?? "нет";
+        return `
+          <div class="answer-box">${escapeHtml(value)}</div>
+          ${renderAnswerDetail(value, choices)}
+        `;
+      }
+
+      function renderOfficialAnswerBlock(answer) {
+        const value = formatOfficialAnswer(answer);
+        return `
+          <div class="answer-box">${escapeHtml(value)}</div>
+          ${renderStoredAnswerExplanation(answer && answer.explanation)}
+        `;
+      }
+
+      function renderStoredAnswerExplanation(explanation) {
+        if (!explanation) return "";
+
+        if (explanation.type === "selected_option" && explanation.item) {
+          return `
+            <div class="answer-detail">
+              <div class="field-label">Расшифровка ответа</div>
+              <div>${escapeHtml(explanation.item.number)}) ${escapeHtml(explanation.item.text)}</div>
+              ${explanation.note ? `<div style="margin-top: 6px">${escapeHtml(explanation.note)}</div>` : ""}
+            </div>
+          `;
+        }
+
+        if (explanation.type === "selected_options" && Array.isArray(explanation.items)) {
+          return answerExplanationList(explanation, (item) =>
+            `${item.number}) ${item.text}`,
+          );
+        }
+
+        if (explanation.type === "ordered_fragments" && Array.isArray(explanation.items)) {
+          return `
+            <div class="answer-detail">
+              <div class="field-label">Расшифровка ответа</div>
+              <ol>
+                ${explanation.items
+                  .map((item) => `<li>${escapeHtml(item.number)}) ${escapeHtml(item.text)}</li>`)
+                  .join("")}
+              </ol>
+              ${explanation.assembled ? `<div>Собранный результат: ${escapeHtml(explanation.assembled)}</div>` : ""}
+              ${explanation.note ? `<div style="margin-top: 6px">${escapeHtml(explanation.note)}</div>` : ""}
+            </div>
+          `;
+        }
+
+        if (explanation.type === "matching" && Array.isArray(explanation.items)) {
+          return answerExplanationList(explanation, (item) =>
+            `${item.label}) ${item.source} -> ${item.target_number}) ${item.target}`,
+          );
+        }
+
+        if (explanation.type === "truth_table" && Array.isArray(explanation.result_column)) {
+          return `
+            <div class="answer-detail">
+              <div class="field-label">Расшифровка ответа</div>
+              <div>Столбец результата: ${escapeHtml(explanation.result_column.join(", "))}</div>
+              ${explanation.note ? `<div style="margin-top: 6px">${escapeHtml(explanation.note)}</div>` : ""}
+            </div>
+          `;
+        }
+
+        if (explanation.type === "valid_sequence" && Array.isArray(explanation.commands)) {
+          return answerExplanationList(
+            { items: explanation.commands, note: explanation.note },
+            (item) => `${item.number}) ${item.text}`,
+          );
+        }
+
+        if (explanation.note || explanation.text) {
+          return `
+            <div class="answer-detail">
+              <div class="field-label">Расшифровка ответа</div>
+              <div>${escapeHtml(explanation.text || explanation.note)}</div>
+            </div>
+          `;
+        }
+
+        return "";
+      }
+
+      function answerExplanationList(explanation, formatItem) {
+        return `
+          <div class="answer-detail">
+            <div class="field-label">Расшифровка ответа</div>
+            <ul>
+              ${explanation.items.map((item) => `<li>${escapeHtml(formatItem(item))}</li>`).join("")}
+            </ul>
+            ${explanation.note ? `<div style="margin-top: 6px">${escapeHtml(explanation.note)}</div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderAnswerDetail(answer, choices) {
+        const selected = resolveChoiceAnswer(answer, choices);
+        if (!selected.length) return "";
+
+        return `
+          <div class="answer-detail">
+            <div class="field-label">${selected.length === 1 ? "Выбранный вариант" : "Расшифровка ответа"}</div>
+            <ul>
+              ${selected
+                .map((item) => `<li>${escapeHtml(item.number)}) ${escapeHtml(item.text)}</li>`)
+                .join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      function resolveChoiceAnswer(answer, choices) {
+        const text = String(answer ?? "").trim();
+        if (!text || !Array.isArray(choices) || !choices.length || !/^\d+$/.test(text)) {
+          return [];
+        }
+
+        const digits = Array.from(text).map((char) => Number(char));
+        if (!digits.length || digits.some((number) => number < 1 || number > choices.length)) {
+          return [];
+        }
+
+        return digits.map((number) => ({
+          number,
+          text: choices[number - 1],
+        }));
+      }
+
+      function extractNumberedChoices(text) {
+        if (!text) return [];
+
+        const choices = [];
+        String(text)
+          .split(/\r?\n/)
+          .forEach((line) => {
+            const match = line.match(/^\s*(\d+)\)\s+(.+?)\s*$/);
+            if (!match) return;
+            const number = Number(match[1]);
+            choices[number - 1] = match[2];
+          });
+
+        return choices.filter(Boolean);
+      }
+
+      function renderChecks(checks) {
+        if (!Array.isArray(checks) || !checks.length) {
+          return `<div class="field-value">Проверок нет</div>`;
+        }
+
+        return `
+          <div class="check-list">
+            ${checks
+              .map(
+                (check) => `
+                  <div class="check-item">
+                    <div class="check-status ${check.ok ? "ok" : "fail"}">${check.ok ? "OK" : "FAIL"}</div>
+                    <div>${escapeHtml(check.message)}</div>
+                  </div>
+                `,
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderGenerationRequirements(requirements) {
+        if (!requirements) return "";
+
+        return `
+          <section class="section">
+            <h2 class="section-title">Требования к генерации</h2>
+            <div class="meta-grid">
+              ${meta("Навык", requirements.must_preserve_checked_skill ? "сохранять" : "нет данных")}
+              ${meta("Формат ответа", requirements.must_preserve_answer_format ? "сохранять" : "нет данных")}
+              ${meta("Тип ответа", answerKindLabel(requirements.answer_kind))}
+              ${meta("Варианты", optionStructureLabel(requirements.answer_structure))}
+              ${meta("Правильные/неправильные", correctIncorrectLabel(requirements.answer_structure))}
+            </div>
+            <div class="field" style="margin-top: 12px">
+              <div class="field-label">Правило ответа</div>
+              <div class="field-value">${escapeHtml(requirements.answer_rule || "")}</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Что проверять</div>
+              ${list(requirements.validation_focus)}
+            </div>
+          </section>
+        `;
+      }
+
+      function answerKindLabel(kind) {
+        const labels = {
+          base_number_exact: "число в системе счисления",
+          binary_number_exact: "двоичное число",
+          criteria_based_file: "файл по критериям",
+          exact_value: "точное значение",
+          matching: "сопоставление",
+          multi_select_options: "несколько вариантов",
+          numeric_exact: "число",
+          ordered_fragments: "порядок фрагментов",
+          single_choice: "один вариант",
+          text_exact: "текстовый ответ",
+          truth_table: "таблица истинности",
+          valid_sequence: "последовательность команд",
+        };
+        return labels[kind] || kind || "нет данных";
+      }
+
+      function optionStructureLabel(structure) {
+        if (!structure) return "нет данных";
+        if (structure.has_options === false) {
+          if (structure.row_count) return `${structure.row_count} строк таблицы`;
+          return "без вариантов";
+        }
+        if (structure.left_count && structure.right_count) {
+          return `${structure.left_count} позиций -> ${structure.right_count} типов`;
+        }
+        if (structure.fragment_count) {
+          return `${structure.fragment_count} фрагментов`;
+        }
+        if (structure.option_count) {
+          return `${structure.option_count} вариантов`;
+        }
+        return "есть варианты";
+      }
+
+      function correctIncorrectLabel(structure) {
+        if (!structure) return "нет данных";
+        if (structure.correct_count === null || structure.correct_count === undefined) {
+          return "не применимо";
+        }
+        return `${structure.correct_count} / ${structure.incorrect_count}`;
+      }
+
+      function formatOfficialAnswer(answer) {
+        if (!answer) return "нет данных";
+        if (answer.value !== null && answer.value !== undefined && answer.value !== "") {
+          return answer.value;
+        }
+        if (answer.type === "truth_table" && Array.isArray(answer.rows)) {
+          const variables = Array.isArray(answer.variables) ? answer.variables : [];
+          return answer.rows
+            .map((row) => {
+              const input = variables.map((variable) => `${variable}=${row[variable]}`).join(", ");
+              return `${input} -> ${row.result}`;
+            })
+            .join("\n");
+        }
+        if (answer.type === "criteria_based") {
+          return "по критериям оценивания";
+        }
+        return "нет данных";
+      }
+
+      const variantGenerators = {
+        "7.1": generateTask71,
+        "7.2": generateTask72,
+        "7.3": generateTask73,
+        "7.4": generateTask74,
+        "7.7": generateTask77,
+        "7.8": generateTask78,
+        "7.9": generateTask79,
+        "7.10": generateTask710,
+        "7.11": generateTask711,
+        "8.1": generateTask81,
+        "8.2": generateTask82,
+        "8.3": generateTask83,
+        "8.4": generateTask84,
+      };
+
+      function generateVariant(task) {
+        if (window.VprTaskGenerator) {
+          return window.VprTaskGenerator.generateVariant(task);
+        }
+
+        const seed = `${task.task_id}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+        const rng = createRng(seed);
+        const generator = variantGenerators[task.task_id];
+
+        if (!generator) {
+          return buildVariant(task, seed, {
+            supported: false,
+            prompt:
+              "Для этого задания генератор пока не подключён. Можно смотреть спецификацию, но вариант ещё не создаётся автоматически.",
+            answer: null,
+            params: {},
+            checks: [
+              {
+                ok: false,
+                message: "Нет реализованного генератора для этого task_id.",
+              },
+            ],
+          });
+        }
+
+        try {
+          return buildVariant(task, seed, generator(task, rng));
+        } catch (error) {
+          return buildVariant(task, seed, {
+            supported: false,
+            prompt: "Генерация завершилась ошибкой.",
+            answer: null,
+            params: { error: error.message },
+            checks: [{ ok: false, message: error.message }],
+          });
+        }
+      }
+
+      function generateBatchForTask(task, count) {
+        if (!window.VprTaskGenerator) {
+          return {
+            schema_version: "generated_variants_v1",
+            generated_at: new Date().toISOString(),
+            mode: "task_batch",
+            source_task_id: task.task_id,
+            requested_count: count,
+            produced_count: 0,
+            rejected_count: 1,
+            supported: false,
+            variants: [],
+            rejected: [
+              {
+                task_id: task.task_id,
+                reason: "generator_module_not_loaded",
+              },
+            ],
+            summary: {
+              valid_count: 0,
+              invalid_count: 0,
+              rejected_count: 1,
+              by_task: {},
+            },
+          };
+        }
+
+        return window.VprTaskGenerator.generateBatchForTask(task, { count });
+      }
+
+      function buildVariant(task, seed, result) {
+        const checks = result.checks || [];
+        const valid = result.supported !== false && checks.every((check) => check.ok);
+
+        return {
+          task_id: task.task_id,
+          generated_at: new Date().toISOString(),
+          seed,
+          supported: result.supported !== false,
+          prompt: result.prompt || "",
+          choices: result.choices || null,
+          answer: result.answer ?? null,
+          answer_format: result.answer_format || task.answer_format || task.response_type || "",
+          params: result.params || {},
+          validation: {
+            valid,
+            checks,
+          },
+          source: {
+            checked_skill: task.checked_skill,
+            answer_format: task.answer_format || task.response_type || "",
+            generation_group: task.generation_group,
+            risk: task.risk,
+            generation_requirements: task.generation_requirements || null,
+          },
+        };
+      }
+
+      function generateTask71(task, rng) {
+        const categories = {
+          "устройства ввода информации": [
+            "сканер",
+            "микрофон",
+            "клавиатура",
+            "мышь",
+            "веб-камера",
+            "тачпад",
+          ],
+          "устройства вывода информации": [
+            "монитор",
+            "принтер",
+            "колонки",
+            "проектор",
+            "наушники",
+          ],
+          "устройства хранения информации": [
+            "жёсткий диск",
+            "SSD-накопитель",
+            "USB-флеш-накопитель",
+            "карта памяти",
+            "DVD-диск",
+          ],
+          "устройства обработки информации": [
+            "процессор",
+            "видеокарта",
+            "нейронный процессор",
+            "сопроцессор",
+          ],
+        };
+
+        const targetCategory = pick(Object.keys(categories), rng);
+        const correctItems = sample(categories[targetCategory], 3, rng).map((text) => ({
+          text,
+          correct: true,
+        }));
+        const distractors = Object.entries(categories)
+          .filter(([category]) => category !== targetCategory)
+          .flatMap(([, items]) => items)
+          .map((text) => ({ text, correct: false }));
+        const options = shuffle([...correctItems, ...sample(distractors, 5, rng)], rng);
+        const answer = options
+          .map((item, index) => (item.correct ? String(index + 1) : ""))
+          .filter(Boolean)
+          .join("");
+
+        return {
+          prompt: `Выберите ${targetCategory} и запишите в ответе их номера в порядке возрастания.`,
+          choices: options.map((item) => item.text),
+          answer,
+          params: { target_category: targetCategory, option_count: options.length },
+          checks: [
+            check(answer.length > 0, "Есть хотя бы один правильный вариант."),
+            check(unique(options.map((item) => item.text)).length === options.length, "Варианты не повторяются."),
+            check(options.length === 8, "Сформировано 8 вариантов, как в демо-формате."),
+          ],
+        };
+      }
+
+      function generateTask72(task, rng) {
+        const folders = [
+          "Документы",
+          "Фотографии",
+          "Проекты",
+          "Школа",
+          "Материалы",
+          "Архив",
+          "Работа",
+          "Задания",
+        ];
+        const files = ["Фото.jpg", "Отчёт.docx", "Задание.txt", "Справка.pdf"];
+        const subfolders = ["Лето", "Новая", "Итоги", "Черновики", "2026"];
+        const drive = pick(["C:", "D:"], rng);
+        const pathParts = sample(folders, 2, rng);
+        const file = pick(files, rng);
+        const subfolder = pick(subfolders, rng);
+        const basePath = `${drive}\\${pathParts.join("\\")}`;
+        const correctPath = `${basePath}\\${file}`;
+        const finalPath = `${basePath}\\${subfolder}\\${file}`;
+
+        const rawChoices = [
+          `${basePath}\\`,
+          correctPath,
+          `${drive}\\${[...pathParts].reverse().join("\\")}\\${file}`,
+          `${drive}\\${pathParts[0]}\\${subfolder}\\${file}`,
+        ];
+        const choices = shuffle(unique(rawChoices), rng).slice(0, 4);
+        const answer = String(choices.indexOf(correctPath) + 1);
+
+        return {
+          prompt: `В некотором каталоге хранился файл ${file}. После того как в этом каталоге создали подкаталог ${subfolder} и переместили в него файл ${file}, полное имя файла стало ${finalPath}\nУкажите полное имя этого файла до перемещения.`,
+          choices,
+          answer,
+          params: { drive, base_path: basePath, file_name: file, new_subfolder: subfolder },
+          checks: [
+            check(choices.length === 4, "Сформировано 4 варианта ответа."),
+            check(choices.filter((choice) => choice === correctPath).length === 1, "Ровно один правильный вариант."),
+            check(Number(answer) > 0, "Правильный вариант найден."),
+          ],
+        };
+      }
+
+      function generateTask73(task, rng) {
+        const byType = {
+          "текстовый файл": ["docx", "txt", "odt", "rtf"],
+          "звуковой файл": ["mp3", "wav", "ogg", "flac"],
+          "архив": ["zip", "rar", "7z", "tar"],
+          "графический файл": ["png", "jpg", "gif", "svg"],
+        };
+
+        const required = Object.entries(byType).map(([type, extensions]) => ({
+          extension: pick(extensions, rng),
+          type,
+        }));
+        const selectedKeys = new Set(required.map((item) => item.extension));
+        const pool = Object.entries(byType)
+          .flatMap(([type, extensions]) =>
+            extensions.map((extension) => ({ extension, type })),
+          )
+          .filter((item) => !selectedKeys.has(item.extension));
+        const selected = shuffle([...required, ...sample(pool, 3, rng)], rng);
+        const typeList = shuffle(unique(selected.map((item) => item.type)), rng);
+        const answer = selected
+          .map((item) => String(typeList.indexOf(item.type) + 1))
+          .join("");
+
+        return {
+          prompt:
+            "Установите соответствие между расширениями и типами файлов. Запишите выбранные цифры под соответствующими буквами.",
+          choices: [
+            `Расширения: ${selected.map((item, index) => `${letter(index)}) ${item.extension}`).join("; ")}`,
+            `Типы файлов: ${typeList.map((type, index) => `${index + 1}) ${type}`).join("; ")}`,
+          ],
+          answer,
+          params: { extension_count: selected.length, type_order: typeList },
+          checks: [
+            check(selected.length === 7, "Выбрано 7 расширений."),
+            check(answer.length === selected.length, "Длина ответа совпадает с числом расширений."),
+            check(typeList.length >= 3, "В задании есть несколько типов файлов."),
+          ],
+        };
+      }
+
+      function generateTask74(task, rng) {
+        const protocols = ["http", "https", "ftp"];
+        const domains = [
+          ["test", "org"],
+          ["school", "edu"],
+          ["files", "net"],
+          ["archive", "ru"],
+          ["data", "info"],
+        ];
+        const files = [
+          ["info", "docx"],
+          ["report", "pdf"],
+          ["data", "xml"],
+          ["photo", "jpg"],
+          ["table", "xlsx"],
+        ];
+
+        const protocol = pick(protocols, rng);
+        const [domainName, domainZone] = pick(domains, rng);
+        const [fileName, extension] = pick(files, rng);
+        const ordered = [
+          protocol,
+          "://",
+          domainName,
+          `.${domainZone}`,
+          "/",
+          `${fileName}.`,
+          extension,
+        ];
+        const shuffled = shuffle(
+          ordered.map((fragment, order) => ({ fragment, order })),
+          rng,
+        );
+        const answer = ordered
+          .map((_, order) => String(shuffled.findIndex((item) => item.order === order) + 1))
+          .join("");
+        const url = `${protocol}://${domainName}.${domainZone}/${fileName}.${extension}`;
+
+        return {
+          prompt: `Доступ к файлу ${fileName}.${extension}, находящемуся на сервере ${domainName}.${domainZone}, осуществляется по протоколу ${protocol}. Фрагменты адреса файла закодированы цифрами. Запишите последовательность этих цифр, кодирующую адрес файла в сети Интернет.`,
+          choices: shuffled.map((item) => item.fragment),
+          answer,
+          params: {
+            protocol,
+            domain_parts: [domainName, domainZone],
+            file_name: fileName,
+            extension,
+            url,
+          },
+          checks: [
+            check(shuffled.length === 7, "URL разбит на 7 фрагментов."),
+            check(answer.length === 7, "Ответ содержит 7 номеров фрагментов."),
+            check(new Set(shuffled.map((item) => item.fragment)).size === 7, "Фрагменты не повторяются."),
+          ],
+        };
+      }
+
+      function generateTask77(task, rng) {
+        const storageGb = pick([1, 2, 4, 8, 16, 32], rng);
+        const fileMb = pick([128, 256, 512, 1024], rng);
+        const answer = String((storageGb * 1024) / fileMb);
+
+        return {
+          prompt: `Сколько файлов размером ${fileMb} Мбайт может уместиться на носителе объёмом ${storageGb} Гбайт?`,
+          answer,
+          params: { storage_size: storageGb, storage_unit: "Гбайт", file_size: fileMb, file_unit: "Мбайт" },
+          checks: [
+            check(Number.isInteger(Number(answer)), "Ответ является целым числом."),
+            check(Number(answer) > 0, "Ответ положительный."),
+          ],
+        };
+      }
+
+      function generateTask78(task, rng) {
+        const alphabetPower = pick([16, 32, 64, 256], rng);
+        const bitsPerSymbol = Math.log2(alphabetPower);
+        const symbolOptions = [16, 24, 32, 40, 48, 56, 64, 72, 80].filter(
+          (count) => (count * bitsPerSymbol) % 8 === 0,
+        );
+        const symbolCount = pick(symbolOptions, rng);
+        const answerBytes = (symbolCount * bitsPerSymbol) / 8;
+
+        return {
+          prompt: `Сообщение, записанное буквами ${alphabetPower}-символьного алфавита, содержит ${symbolCount} символов. Чему равен информационный объём этого сообщения в байтах? Единицы измерения писать не нужно.`,
+          answer: String(answerBytes),
+          params: { alphabet_power: alphabetPower, symbol_count: symbolCount, target_unit: "байт" },
+          checks: [
+            check(Number.isInteger(symbolCount), "Количество символов целое."),
+            check(Number.isInteger(answerBytes), "Ответ в байтах целый."),
+          ],
+        };
+      }
+
+      function generateTask79(task, rng) {
+        const answerKb = pick([256, 512, 1000, 1500, 2000, 4096], rng);
+        const timeValue = pick([2, 4, 8, 10, 16], rng);
+        const speedBps = (answerKb * 1024 * 8) / timeValue;
+
+        return {
+          prompt: `Скорость передачи данных через некоторое соединение равна ${formatNumber(speedBps)} бит/c. Передача файла через данное соединение заняла ${timeValue} секунд. Определите размер файла в Кбайт. Единицы измерения писать не нужно.`,
+          answer: String(answerKb),
+          params: {
+            speed_value: speedBps,
+            speed_unit: "бит/c",
+            time_value: timeValue,
+            time_unit: "секунд",
+            target_size_unit: "Кбайт",
+          },
+          checks: [
+            check(Number.isInteger(speedBps), "Скорость получилась целым числом бит/c."),
+            check(Number.isInteger(answerKb), "Ответ является целым числом Кбайт."),
+          ],
+        };
+      }
+
+      function generateTask710(task, rng) {
+        const phrases = [
+          "Мама мыла раму.",
+          "Информатика важна.",
+          "Данные переданы.",
+          "Файл был сохранён.",
+          "Кодировка Unicode.",
+        ];
+        const bits = pick([8, 16, 32], rng);
+        const text = pick(phrases, rng);
+        const symbolCount = Array.from(text).length;
+        const answer = String((symbolCount * bits) / 8);
+
+        return {
+          prompt: `В одной из кодировок Unicode каждый символ кодируется ${bits} битами. Определите информационный объём в байтах следующего предложения в данной кодировке:\n${text}\nЕдиницы измерения писать не нужно.`,
+          answer,
+          params: { encoding_bits_per_symbol: bits, text, symbol_count: symbolCount, target_unit: "байт" },
+          checks: [
+            check(Number.isInteger(Number(answer)), "Ответ в байтах целый."),
+            check(symbolCount > 0, "Текст непустой."),
+          ],
+        };
+      }
+
+      function generateTask711(task, rng) {
+        const colors = [
+          { name: "Белый", rgb: [255, 255, 255] },
+          { name: "Чёрный", rgb: [0, 0, 0] },
+          { name: "Красный", rgb: [255, 0, 0] },
+          { name: "Зелёный", rgb: [0, 255, 0] },
+          { name: "Синий", rgb: [0, 0, 255] },
+          { name: "Жёлтый", rgb: [255, 255, 0] },
+          { name: "Пурпурный", rgb: [255, 0, 255] },
+          { name: "Голубой", rgb: [0, 255, 255] },
+        ];
+        const correct = pick(colors, rng);
+        const options = shuffle(
+          [correct, ...sample(colors.filter((color) => color.name !== correct.name), 3, rng)],
+          rng,
+        );
+        const answer = String(options.findIndex((color) => color.name === correct.name) + 1);
+
+        return {
+          prompt: `Какой цвет в цветовой модели RGB кодируется как (${correct.rgb.join(", ")})?`,
+          choices: options.map((color) => color.name),
+          answer,
+          params: { rgb_value: correct.rgb, color_name_dictionary: colors.map((color) => color.name) },
+          checks: [
+            check(options.length === 4, "Сформировано 4 варианта ответа."),
+            check(Number(answer) > 0, "Правильный вариант найден."),
+          ],
+        };
+      }
+
+      function generateTask81(task, rng) {
+        const conversions = [
+          [10, 2],
+          [10, 8],
+          [10, 16],
+          [2, 10],
+          [8, 10],
+          [16, 10],
+          [2, 8],
+          [8, 2],
+          [16, 2],
+          [8, 16],
+        ];
+        const [sourceBase, targetBase] = pick(conversions, rng);
+        const decimal = randInt(20, 200, rng);
+        const sourceNumber = decimal.toString(sourceBase).toUpperCase();
+        const answer = decimal.toString(targetBase).toUpperCase();
+
+        return {
+          prompt: `Переведите число ${sourceNumber}${sourceBase === 10 ? "" : "_" + sourceBase} в систему счисления с основанием ${targetBase}. Основание системы писать не нужно.`,
+          answer,
+          params: { source_number: sourceNumber, source_base: sourceBase, target_base: targetBase },
+          checks: [
+            check(parseInt(sourceNumber, sourceBase) === decimal, "Исходное число корректно читается в своей системе."),
+            check(answer.length > 0, "Ответ непустой."),
+          ],
+        };
+      }
+
+      function generateTask82(task, rng) {
+        const minValue = randInt(40, 140, rng);
+        const maxValue = randInt(minValue + 20, Math.min(240, minValue + 100), rng);
+        const systems = [2, 8, 16];
+        const leftBase = pick(systems, rng);
+        const rightBase = pick(systems, rng);
+        const correctValue = randInt(minValue + 1, maxValue - 1, rng);
+        const wrongValues = new Set();
+        wrongValues.add(randInt(1, minValue - 1, rng));
+        wrongValues.add(randInt(maxValue + 1, 255, rng));
+        while (wrongValues.size < 3) {
+          const below = rng() < 0.5;
+          wrongValues.add(below ? randInt(1, minValue - 1, rng) : randInt(maxValue + 1, 255, rng));
+        }
+
+        const options = shuffle(
+          [{ value: correctValue, correct: true }, ...[...wrongValues].map((value) => ({ value, correct: false }))],
+          rng,
+        );
+        const answer = String(options.findIndex((option) => option.correct) + 1);
+
+        return {
+          prompt: `Какое из чисел a, записанных в двоичной системе счисления, удовлетворяет условию ${minValue.toString(leftBase).toUpperCase()}_${leftBase} < a < ${maxValue.toString(rightBase).toUpperCase()}_${rightBase}?`,
+          choices: options.map((option) => option.value.toString(2).padStart(8, "0")),
+          answer,
+          params: {
+            left_boundary: minValue,
+            left_base: leftBase,
+            right_boundary: maxValue,
+            right_base: rightBase,
+            option_base: 2,
+          },
+          checks: [
+            check(options.filter((option) => option.correct).length === 1, "Ровно один правильный вариант."),
+            check(options.every((option) => option.value > 0 && option.value <= 255), "Все варианты в допустимом диапазоне."),
+          ],
+        };
+      }
+
+      function generateTask83(task, rng) {
+        const base = pick([8, 16], rng);
+        const operation = pick(["+", "-"], rng);
+        let a = randInt(60, 400, rng);
+        let b = randInt(10, 120, rng);
+        if (operation === "-" && b > a) [a, b] = [b, a];
+        const result = operation === "+" ? a + b : a - b;
+
+        return {
+          prompt: `Выполните ${operation === "+" ? "сложение" : "вычитание"}: ${a.toString(base).toUpperCase()}_${base} ${operation} ${b.toString(base).toUpperCase()}_${base}. Ответ запишите в системе счисления с основанием ${base}. Основание системы писать не нужно.`,
+          answer: result.toString(base).toUpperCase(),
+          params: { base, operation, operand_a: a, operand_b: b },
+          checks: [
+            check(result >= 0, "Результат не отрицательный."),
+            check(result.toString(base).length > 0, "Ответ вычислен."),
+          ],
+        };
+      }
+
+      function generateTask84(task, rng) {
+        const operation = pick(["+", "-"], rng);
+        let a = randInt(20, 120, rng);
+        let b = randInt(3, 40, rng);
+        if (operation === "-" && b > a) [a, b] = [b, a];
+        const result = operation === "+" ? a + b : a - b;
+
+        return {
+          prompt: `Выполните ${operation === "+" ? "сложение" : "вычитание"}: ${a.toString(2)}_2 ${operation} ${b.toString(2)}_2. Ответ запишите в двоичной системе счисления. Основание системы писать не нужно.`,
+          answer: result.toString(2),
+          params: {
+            operation,
+            binary_operand_a: a.toString(2),
+            binary_operand_b: b.toString(2),
+          },
+          checks: [
+            check(result >= 0, "Результат не отрицательный."),
+            check(/^[01]+$/.test(result.toString(2)), "Ответ записан двоичным числом."),
+          ],
+        };
+      }
+
+      function createRng(seed) {
+        let state = hashString(seed);
+        return function rng() {
+          state += 0x6d2b79f5;
+          let value = state;
+          value = Math.imul(value ^ (value >>> 15), value | 1);
+          value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+          return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function hashString(value) {
+        let hash = 1779033703 ^ value.length;
+        for (let i = 0; i < value.length; i++) {
+          hash = Math.imul(hash ^ value.charCodeAt(i), 3432918353);
+          hash = (hash << 13) | (hash >>> 19);
+        }
+        return hash >>> 0;
+      }
+
+      function randInt(min, max, rng) {
+        return Math.floor(rng() * (max - min + 1)) + min;
+      }
+
+      function pick(items, rng) {
+        return items[Math.floor(rng() * items.length)];
+      }
+
+      function shuffle(items, rng) {
+        const result = [...items];
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+      }
+
+      function sample(items, count, rng) {
+        return shuffle(items, rng).slice(0, count);
+      }
+
+      function check(ok, message) {
+        return { ok: Boolean(ok), message };
+      }
+
+      function letter(index) {
+        return String.fromCharCode(1040 + index);
+      }
+
+      function formatNumber(value) {
+        return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+
+      function downloadJson(data, filename) {
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json;charset=utf-8",
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function renderGenerationSpec(spec) {
+        if (!spec) {
+          return `
+            <section class="section">
+              <h2 class="section-title">Спецификация генерации</h2>
+              <div class="empty">Для этого задания нет генераторного слоя.</div>
+            </section>
+          `;
+        }
+
+        return `
+          <section class="section">
+            <h2 class="section-title">Спецификация генерации</h2>
+            <div class="field">
+              <div class="field-label">Входные параметры</div>
+              ${parameterList(spec.input_parameters)}
+            </div>
+            <div class="field">
+              <div class="field-label">Алгоритм генерации</div>
+              <div class="field-value">${escapeHtml(spec.generation_algorithm || "")}</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Алгоритм ответа</div>
+              <div class="field-value">${escapeHtml(spec.answer_algorithm || "")}</div>
+            </div>
+            <div class="two-columns">
+              <div>
+                <div class="field-label">Проверки валидности</div>
+                ${list(spec.validation_rules)}
+              </div>
+              <div>
+                <div class="field-label">Антидубли</div>
+                ${list(spec.dedupe_rules)}
+              </div>
+            </div>
+            <div class="two-columns" style="margin-top: 14px">
+              <div>
+                <div class="field-label">Языковая модель может</div>
+                <div class="term-note">
+                  LLM - это большая языковая модель, например ChatGPT или YaGPT.
+                  В нашей задаче она помогает с текстами и словарями, но не должна считать правильный ответ.
+                </div>
+                ${list(spec.llm_allowed)}
+              </div>
+              <div>
+                <div class="field-label">Языковой модели нельзя</div>
+                <div class="term-note">
+                  Эти ограничения нужны, чтобы модель не ломала проверяемый навык,
+                  формат ВПР и правильный ответ.
+                </div>
+                ${list(spec.llm_forbidden)}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function noticeForTask(task) {
+        if (task.risk === "low") return "";
+        return `
+          <div class="notice">
+            Риск ${escapeHtml(task.risk)}: перед массовым размножением нужен отдельный валидатор или методическая проверка.
+          </div>
+        `;
+      }
+
+      function meta(label, value) {
+        return `
+          <div class="meta">
+            <div class="meta-label">${escapeHtml(label)}</div>
+            <div class="meta-value">${escapeHtml(value ?? "")}</div>
+          </div>
+        `;
+      }
+
+      function yesNo(value) {
+        if (value === true) return "да";
+        if (value === false) return "нет";
+        return "нет данных";
+      }
+
+      function badge(value, className) {
+        if (!value) return "";
+        return `<span class="badge ${escapeAttr(className)}">${escapeHtml(value)}</span>`;
+      }
+
+      function asArray(value) {
+        if (Array.isArray(value)) return value;
+        if (value === null || value === undefined || value === "") return [];
+        return [String(value)];
+      }
+
+      function list(items) {
+        if (!Array.isArray(items) || !items.length) {
+          return `<div class="field-value">Нет данных</div>`;
+        }
+        return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+      }
+
+      function parameterList(items) {
+        if (!Array.isArray(items) || !items.length) {
+          return `<div class="field-value">Нет данных</div>`;
+        }
+
+        return `
+          <div class="param-list">
+            ${items
+              .map((item) => {
+                const description =
+                  parameterTranslations[item] || "технический параметр генератора";
+                return `
+                  <div class="param-item">
+                    <div class="param-key">${escapeHtml(item)}</div>
+                    <div class="param-desc">${escapeHtml(description)}</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      function unique(values) {
+        return [...new Set(values.filter(Boolean))].sort((a, b) =>
+          String(a).localeCompare(String(b), "ru"),
+        );
+      }
+
+      function showError(message) {
+        els.sourceStatus.textContent = "Ошибка данных";
+        els.content.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function escapeAttr(value) {
+        return escapeHtml(value).replaceAll("`", "&#096;");
+      }
+    </script>
+  </body>
+</html>

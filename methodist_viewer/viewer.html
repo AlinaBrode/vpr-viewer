@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ВПР: обзор вариантов методистского контура</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --panel: #ffffff;
+        --txt: #222222;
+        --muted: #777777;
+        --border: #dddddd;
+        --strong-border: #cfd6df;
+        --blue: #2563eb;
+        --green: #1a8033;
+        --green-dark: #146c2b;
+        --red: #b42318;
+        --red-dark: #991b1b;
+        --new-bg: #fffde7;
+        --new-border: #ffd54f;
+        --accepted-bg: #e8f5e9;
+        --accepted-border: #66bb6a;
+        --rejected-bg: #ffebee;
+        --rejected-border: #ef5350;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 24px auto;
+        max-width: 1300px;
+        padding: 0 20px;
+        color: var(--txt);
+        background: var(--bg);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      h1 {
+        margin: 0 0 4px 0;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 17px;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      a {
+        color: #1d4ed8;
+        text-decoration: none;
+      }
+
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .btn {
+        min-height: 36px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #ffffff;
+        color: var(--txt);
+        padding: 7px 12px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #ffffff;
+      }
+
+      .btn.accept {
+        background: var(--green);
+        border-color: var(--green);
+        color: #ffffff;
+      }
+
+      .btn.reject {
+        background: var(--red);
+        border-color: var(--red);
+        color: #ffffff;
+      }
+
+      .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      .file-input {
+        max-width: 260px;
+        min-height: 36px;
+      }
+
+      .panel {
+        margin: 18px 0;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .panel.compact {
+        padding: 12px 14px;
+      }
+
+      .panel-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        margin-bottom: 12px;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .meta {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #f8fafc;
+        padding: 9px 10px;
+      }
+
+      .meta-label,
+      .label {
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .meta-value {
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .two-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .three-columns {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .text-box,
+      textarea,
+      input[type="number"] {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #f8fafc;
+        color: var(--txt);
+        padding: 10px 12px;
+        line-height: 1.5;
+      }
+
+      .text-box {
+        min-height: 96px;
+        white-space: pre-wrap;
+      }
+
+      textarea {
+        min-height: 112px;
+        resize: vertical;
+        background: #ffffff;
+      }
+
+      input[type="number"] {
+        min-height: 42px;
+        background: #ffffff;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .section {
+        margin: 32px 0 16px 0;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+        border-left: 4px solid;
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .section-header.work {
+        border-color: var(--new-border);
+        background: #fffbe6;
+      }
+
+      .section-header.accepted {
+        border-color: var(--accepted-border);
+        background: var(--accepted-bg);
+      }
+
+      .section-header.rejected {
+        border-color: var(--rejected-border);
+        background: var(--rejected-bg);
+      }
+
+      .section-header .count {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .card {
+        width: min(580px, 100%);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 18px 20px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      }
+
+      .card.work {
+        border-color: var(--new-border);
+        background: var(--new-bg);
+      }
+
+      .card.accepted {
+        border-color: var(--accepted-border);
+        background: var(--accepted-bg);
+      }
+
+      .card.rejected {
+        border-color: var(--rejected-border);
+        background: var(--rejected-bg);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        margin-bottom: 10px;
+      }
+
+      .variant-title {
+        font-weight: 700;
+        color: var(--txt);
+        font-size: 14px;
+      }
+
+      .status-note {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .condition {
+        margin: 8px 0 10px 0;
+        color: #333333;
+        font-size: 14px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+      }
+
+      .question {
+        margin: 10px 0 8px 0;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .options {
+        margin: 4px 0;
+        padding-left: 24px;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .options li.correct {
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .answer {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .answer b {
+        color: var(--green);
+      }
+
+      .card-block {
+        margin-top: 12px;
+      }
+
+      .card textarea {
+        min-height: 72px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .empty {
+        padding: 8px 4px;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .coverage-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .coverage-table th,
+      .coverage-table td {
+        border-bottom: 1px solid var(--border);
+        padding: 8px 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .coverage-table th {
+        color: var(--muted);
+        font-weight: 600;
+        background: #f8fafc;
+      }
+
+      .coverage-table td.num,
+      .coverage-table th.num {
+        text-align: center;
+        width: 86px;
+      }
+
+      details {
+        margin: 18px 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 12px 14px;
+      }
+
+      details summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .json-box {
+        max-height: 420px;
+        overflow: auto;
+        background: #111827;
+        color: #e5e7eb;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 13px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 19px;
+      }
+
+      li {
+        margin: 4px 0;
+        line-height: 1.45;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          margin-top: 18px;
+        }
+
+        .page-header,
+        .panel-title {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .toolbar {
+          justify-content: flex-start;
+        }
+
+        .meta-grid,
+        .two-columns,
+        .three-columns {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+
+    <script>
+      const HANDOFF_KEY = "vpr_generation_handoff";
+      const REVIEW_PREFIX = "vpr_methodist_review:";
+      const TARGET_ACCEPTED = 60;
+
+      const TASK_02_COMBINATIONS = [
+        { code: "А1", label: "Создание подкаталога и перемещение файла -> найти начальный путь", target: 10 },
+        { code: "А2", label: "Создание подкаталога и перемещение файла -> найти финальный путь", target: 5 },
+        { code: "Б", label: "Перенос каталога в другой каталог в корне диска -> финальный путь", target: 7 },
+        { code: "В1", label: "Навигация по дереву, имя в шапке -> начальный путь", target: 8 },
+        { code: "В2", label: "Работал в каталоге, имя без пути + навигация -> начальный путь", target: 5 },
+        { code: "Г1", label: "Серия спусков-подъемов в каталоге -> финальный путь", target: 5 },
+        { code: "Г2", label: "Работал с каталогом + подъем-спуск -> финальный путь", target: 5 },
+        { code: "Д1", label: "Работа с файлом + создание двух подкаталогов + перемещение -> финальный путь", target: 6 },
+        { code: "Д2", label: "Работа с файлом + перенос родительского каталога -> финальный путь", target: 4 },
+        { code: "Е", label: "Ученик работал в каталоге + подъем-спуск-удаление -> путь удаленного файла", target: 5 },
+      ];
+
+      const state = {
+        handoff: null,
+        variants: [],
+        draftNumber: "",
+        draftLlmRequest: "",
+        draftText: "",
+        draftAnswer: "",
+        draftGenerationComment: "",
+        llmStatus: "",
+        originalityStatus: "",
+        draftOriginalityCheck: null,
+      };
+
+      init();
+
+      function init() {
+        const raw = window.localStorage.getItem(HANDOFF_KEY);
+        if (raw) {
+          try {
+            state.handoff = JSON.parse(raw);
+          } catch (_error) {
+            state.handoff = null;
+          }
+        }
+        loadReviewState();
+        ensureLlmRequestFromHandoff();
+        render();
+      }
+
+      function render() {
+        normalizeAllVariants();
+        const app = document.getElementById("app");
+
+        if (!state.handoff) {
+          app.innerHTML = renderEmptyState();
+          bindFileInput("handoffFileInput", handleHandoffUpload);
+          return;
+        }
+
+        const handoff = state.handoff;
+        const task = handoff.task || {};
+        const counts = countByStatus();
+        const title = task.task_id ? `Задание ${task.task_id}` : "Задание";
+
+        app.innerHTML = `
+          <header class="page-header">
+              <div>
+                <h1>Обзор вариантов: ${escapeHtml(title)}</h1>
+              <div class="subtitle">
+                Всего: ${state.variants.length} •
+                В работе: ${counts.work} •
+                Принято: ${counts.accepted} из ${TARGET_ACCEPTED} •
+                Брак: ${counts.rejected} •
+                <span style="font-family:monospace">методистский контур</span>
+              </div>
+            </div>
+            <div class="toolbar">
+              <a class="btn" href="../viewer.html">Вернуться в маршрутизатор</a>
+              <button class="btn" id="downloadHandoffBtn">Скачать входной JSON</button>
+              <button class="btn primary" id="downloadReviewBtn">Скачать обзор JSON</button>
+              <input class="file-input" id="handoffFileInput" type="file" accept=".json,application/json" />
+            </div>
+          </header>
+
+          ${renderTaskPanel(handoff)}
+          ${renderAddVariantPanel()}
+          ${renderCoveragePanel()}
+          ${renderReviewSection("В работе (ждут валидации)", "work")}
+          ${renderReviewSection("Принято", "accepted")}
+          ${renderReviewSection("Брак", "rejected")}
+          ${renderTechnicalDetails(handoff)}
+        `;
+
+        bindControls();
+        bindFileInput("handoffFileInput", handleHandoffUpload);
+        bindFileInput("variantFileInput", handleVariantUpload);
+      }
+
+      function renderEmptyState() {
+        return `
+          <header class="page-header">
+            <div>
+              <h1>ВПР: вьюер методиста</h1>
+              <div class="subtitle">Нет входного задания для методистского контура.</div>
+            </div>
+            <div class="toolbar">
+              <a class="btn" href="../viewer.html">Вернуться в маршрутизатор</a>
+              <input class="file-input" id="handoffFileInput" type="file" accept=".json,application/json" />
+            </div>
+          </header>
+          <section class="panel">
+            <h2>Нет задания для ревью</h2>
+            <div class="empty">
+              Загрузите handoff JSON или перейдите сюда из основного вьюера-маршрутизатора.
+            </div>
+          </section>
+        `;
+      }
+
+      function renderTaskPanel(handoff) {
+        const task = handoff.task || {};
+        const requirements = handoff.generation_requirements || {};
+        return `
+          <section class="panel compact">
+            <div class="panel-title">
+              <h2>Задание</h2>
+              <span class="subtitle">${escapeHtml(task.official_topic || task.demo_example_summary || "")}</span>
+            </div>
+            <div class="meta-grid">
+              ${meta("Класс", task.grade)}
+              ${meta("Маршрут", handoff.route && handoff.route.label)}
+              ${meta("Формат ответа", task.answer_format || task.response_type)}
+              ${meta("Цель", `${TARGET_ACCEPTED} принятых вариантов`)}
+            </div>
+            <div class="two-columns" style="margin-top:12px">
+              <div>
+                <div class="label">Эталонная задача</div>
+                ${renderParsedText(task.demo_example || task.demo_example_summary || "", officialAnswerValue(task), "text-box")}
+              </div>
+              <div>
+                <div class="label">Правило ответа и проверки</div>
+                <div class="text-box">${escapeHtml(formatAnswerRule(task, requirements))}</div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAddVariantPanel() {
+        const suggested = state.draftNumber || suggestNextSlotNumber();
+        return `
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Добавить вариант из методистского контура</h2>
+              <input class="file-input" id="variantFileInput" type="file" accept=".txt,.json,text/plain,application/json" multiple />
+            </div>
+            <div class="three-columns">
+              <label>
+                <div class="label">Номер варианта</div>
+                <input id="draftNumber" type="number" min="1" max="999" value="${escapeAttr(suggested)}" />
+              </label>
+              <label>
+                <div class="label">Эталонный ответ</div>
+                <textarea id="draftAnswer" style="min-height:74px" placeholder="Одна цифра, число, строка или другой формат ВПР.">${escapeHtml(state.draftAnswer)}</textarea>
+              </label>
+              <label>
+                <div class="label">Комментарий к генерации</div>
+                <textarea id="draftGenerationComment" style="min-height:74px" placeholder="Подтип, слоты, проверки, источник результата.">${escapeHtml(state.draftGenerationComment)}</textarea>
+              </label>
+            </div>
+            <label style="display:block;margin-top:12px">
+              <div class="label">Отправить в LLM</div>
+              <textarea id="draftLlmRequest" placeholder="Контекст, слоты, ограничения и формат ответа для отправки в LLM.">${escapeHtml(state.draftLlmRequest)}</textarea>
+              <div class="subtitle" style="margin-top:4px">
+                Поле заполняется спецификацией выбранного задания из JSON. Перед отправкой его можно скорректировать.
+              </div>
+            </label>
+            <div class="actions" style="margin-top:8px">
+              <button class="btn" id="buildLlmRequestBtn">Сформировать запрос</button>
+              <button class="btn primary" id="sendToLlmBtn">Отправить в LLM</button>
+              ${state.llmStatus ? `<span class="subtitle">${escapeHtml(state.llmStatus)}</span>` : ""}
+            </div>
+            <label style="display:block;margin-top:12px">
+              <div class="label">Ответ LLM</div>
+              <textarea id="draftText" placeholder="Можно вставить полный .txt: мета-строка, условие, варианты ответа и строка 'Правильный ответ: N'.">${escapeHtml(state.draftText)}</textarea>
+            </label>
+            <div class="actions" style="margin-top:8px">
+              <button class="btn" id="checkOriginalityBtn">Проверить оригинальность</button>
+              ${state.originalityStatus ? `<span class="subtitle">${escapeHtml(state.originalityStatus)}</span>` : ""}
+            </div>
+            <div class="actions" style="margin-top:12px">
+              <button class="btn primary" id="addVariantBtn">Добавить в работу</button>
+              <button class="btn" id="clearDraftBtn">Очистить поля</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCoveragePanel() {
+        const rows = buildCoverageRows();
+        if (!rows.length) return "";
+        const covered = rows.filter((row) => row.accepted > 0 || row.work > 0).length;
+        return `
+          <section class="panel compact">
+            <div class="panel-title">
+              <h2>Покрытие подтипов</h2>
+              <span class="subtitle">Покрыто: ${covered} из ${rows.length}</span>
+            </div>
+            <table class="coverage-table">
+              <thead>
+                <tr>
+                  <th>Подтип</th>
+                  <th class="num">План</th>
+                  <th class="num">В работе</th>
+                  <th class="num">Принято</th>
+                  <th class="num">Брак</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(renderCoverageRow).join("")}
+              </tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      function renderCoverageRow(row) {
+        const code = row.code ? ` (${row.code})` : "";
+        return `
+          <tr>
+            <td>${escapeHtml(row.label + code)}</td>
+            <td class="num">${escapeHtml(row.target || "")}</td>
+            <td class="num">${row.work}</td>
+            <td class="num">${row.accepted}</td>
+            <td class="num">${row.rejected}</td>
+          </tr>
+        `;
+      }
+
+      function renderReviewSection(title, status) {
+        const variants = state.variants.filter((variant) => variant.status === status);
+        return `
+          <section class="section">
+            <div class="section-header ${escapeAttr(status)}">
+              <h2>${escapeHtml(title)}</h2>
+              <span class="count">(${variants.length})</span>
+            </div>
+            ${
+              variants.length
+                ? `<div class="cards">${variants.map(renderVariantCard).join("")}</div>`
+                : `<div class="empty">— пусто —</div>`
+            }
+          </section>
+        `;
+      }
+
+      function renderVariantCard(variant) {
+        const parsed = parseVariantText(variant.text || "", variant.answer);
+        const answer = variant.answer || parsed.correctAnswer || "";
+        return `
+          <article class="card ${escapeAttr(variant.status)}">
+            <div class="card-top">
+              <div class="variant-title">Вариант ${escapeHtml(variant.number)}</div>
+              <div class="status-note">${escapeHtml(statusLabel(variant.status))}</div>
+            </div>
+            ${renderParsedVariant(parsed, answer)}
+            ${
+              variant.llm_request
+                ? `<div class="card-block"><div class="label">Отправить в LLM</div><div class="text-box" style="min-height:72px">${escapeHtml(variant.llm_request)}</div></div>`
+                : ""
+            }
+            ${
+              variant.generation_comment
+                ? `<div class="card-block"><div class="label">Комментарий к генерации</div><div class="text-box" style="min-height:72px">${escapeHtml(variant.generation_comment)}</div></div>`
+                : ""
+            }
+            ${
+              variant.originality_check
+                ? `<div class="card-block"><div class="label">Проверка оригинальности</div><div class="text-box" style="min-height:54px">${escapeHtml(formatOriginalityCheck(variant.originality_check))}</div></div>`
+                : ""
+            }
+            <label class="card-block" style="display:block">
+              <div class="label">Комментарий методиста</div>
+              <textarea
+                data-review-comment
+                data-variant-id="${escapeAttr(variant.id)}"
+                placeholder="Почему вариант принят или почему ушел в брак."
+              >${escapeHtml(variant.review.comment || "")}</textarea>
+            </label>
+            ${
+              variant.status === "rejected"
+                ? `<label class="card-block" style="display:block">
+                    <div class="label">Правило из фидбека</div>
+                    <textarea
+                      data-feedback-rule
+                      data-variant-id="${escapeAttr(variant.id)}"
+                      placeholder="Одна императивная строка правила для следующей пачки."
+                    >${escapeHtml(variant.feedback_rule || "")}</textarea>
+                  </label>`
+                : ""
+            }
+            <div class="actions card-block">
+              ${
+                variant.status !== "accepted"
+                  ? `<button class="btn accept" data-action="accepted" data-variant-id="${escapeAttr(variant.id)}">Принять</button>`
+                  : ""
+              }
+              ${
+                variant.status !== "rejected"
+                  ? `<button class="btn reject" data-action="rejected" data-variant-id="${escapeAttr(variant.id)}">В брак</button>`
+                  : ""
+              }
+              ${
+                variant.status !== "work"
+                  ? `<button class="btn" data-action="work" data-variant-id="${escapeAttr(variant.id)}">Вернуть в работу</button>`
+                  : ""
+              }
+            </div>
+            <div class="answer">
+              ${variant.review.reviewed_at ? `Последнее ревью: ${escapeHtml(variant.review.reviewed_at)}` : "Ревью еще не завершено"}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderParsedVariant(parsed, fallbackAnswer) {
+        if (!parsed.condition && !parsed.question && !parsed.options.length) {
+          return `<div class="condition">${escapeHtml(parsed.raw || "")}</div>${renderAnswer(fallbackAnswer)}`;
+        }
+
+        return `
+          ${parsed.condition ? `<div class="condition">${escapeHtml(parsed.condition)}</div>` : ""}
+          ${parsed.question ? `<div class="question">${escapeHtml(parsed.question)}</div>` : ""}
+          ${
+            parsed.options.length
+              ? `<ol class="options">${parsed.options
+                  .map((option) => renderOption(option, parsed.correctAnswer || fallbackAnswer))
+                  .join("")}</ol>`
+              : ""
+          }
+          ${renderAnswer(fallbackAnswer || parsed.correctAnswer)}
+        `;
+      }
+
+      function renderParsedText(text, answer, className) {
+        const parsed = parseVariantText(text || "", answer);
+        if (!parsed.condition && !parsed.question && !parsed.options.length) {
+          return `<div class="${escapeAttr(className)}">${escapeHtml(text || "")}</div>`;
+        }
+        return `
+          <div class="${escapeAttr(className)}">
+            ${parsed.condition ? `<div>${escapeHtml(parsed.condition)}</div>` : ""}
+            ${parsed.question ? `<div style="margin-top:10px;font-weight:650">${escapeHtml(parsed.question)}</div>` : ""}
+            ${
+              parsed.options.length
+                ? `<ol class="options" style="margin-bottom:0">${parsed.options
+                    .map((option) => renderOption(option, answer || parsed.correctAnswer))
+                    .join("")}</ol>`
+                : ""
+            }
+            ${answer ? `<div class="answer">Эталонный ответ: <b>${escapeHtml(answer)}</b></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderOption(option, correctAnswer) {
+        const isCorrect = String(option.number) === String(correctAnswer).trim();
+        return `<li class="${isCorrect ? "correct" : ""}">${escapeHtml(option.text)}</li>`;
+      }
+
+      function renderAnswer(answer) {
+        if (!String(answer || "").trim()) return "";
+        return `<div class="answer">Правильный ответ: <b>${escapeHtml(answer)}</b></div>`;
+      }
+
+      function renderTechnicalDetails(handoff) {
+        const contract = handoff.llm_contract || {};
+        return `
+          <details>
+            <summary>Технические данные методистского контура</summary>
+            <div class="two-columns" style="margin-top:12px">
+              <div>
+                <div class="label">LLM может</div>
+                ${list(contract.allowed)}
+              </div>
+              <div>
+                <div class="label">LLM нельзя</div>
+                ${list(contract.forbidden)}
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <div class="label">JSON входа</div>
+              <pre class="json-box">${escapeHtml(JSON.stringify(handoff, null, 2))}</pre>
+            </div>
+          </details>
+        `;
+      }
+
+      function bindControls() {
+        document.getElementById("downloadHandoffBtn").addEventListener("click", () => {
+          downloadJson(state.handoff, handoffFilename());
+        });
+
+        document.getElementById("downloadReviewBtn").addEventListener("click", () => {
+          syncDraft();
+          saveReviewState();
+          downloadJson(buildReviewPayload(), reviewFilename());
+        });
+
+        document.getElementById("addVariantBtn").addEventListener("click", () => {
+          syncDraft();
+          if (!state.draftText.trim()) {
+            window.alert("Сначала вставьте сгенерированный вариант.");
+            return;
+          }
+          const added = addDraftVariant();
+          if (!added) return;
+          saveReviewState();
+          render();
+        });
+
+        document.getElementById("clearDraftBtn").addEventListener("click", () => {
+          state.draftNumber = "";
+          state.draftLlmRequest = "";
+          state.draftText = "";
+          state.draftAnswer = "";
+          state.draftGenerationComment = "";
+          state.llmStatus = "";
+          state.originalityStatus = "";
+          state.draftOriginalityCheck = null;
+          saveReviewState();
+          render();
+        });
+
+        document.getElementById("buildLlmRequestBtn").addEventListener("click", () => {
+          syncDraft();
+          state.draftLlmRequest = buildLlmRequestText();
+          state.llmStatus = "Запрос сформирован.";
+          saveReviewState();
+          render();
+        });
+
+        document.getElementById("sendToLlmBtn").addEventListener("click", () => {
+          sendToLlm();
+        });
+
+        document.getElementById("checkOriginalityBtn").addEventListener("click", () => {
+          checkDraftOriginality();
+        });
+
+        ["draftNumber", "draftLlmRequest", "draftText", "draftAnswer", "draftGenerationComment"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", () => {
+            syncDraft();
+            if (id === "draftText") {
+              state.originalityStatus = "";
+              state.draftOriginalityCheck = null;
+            }
+            saveReviewState();
+          });
+        });
+
+        document.querySelectorAll("[data-review-comment]").forEach((textarea) => {
+          textarea.addEventListener("input", () => {
+            const variant = findVariant(textarea.dataset.variantId);
+            if (!variant) return;
+            variant.review.comment = textarea.value;
+            variant.review.updated_at = new Date().toISOString();
+            saveReviewState();
+          });
+        });
+
+        document.querySelectorAll("[data-feedback-rule]").forEach((textarea) => {
+          textarea.addEventListener("input", () => {
+            const variant = findVariant(textarea.dataset.variantId);
+            if (!variant) return;
+            variant.feedback_rule = textarea.value;
+            variant.review.updated_at = new Date().toISOString();
+            saveReviewState();
+          });
+        });
+
+        document.querySelectorAll("[data-action]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const variant = findVariant(button.dataset.variantId);
+            if (!variant) return;
+            setVariantStatus(variant, button.dataset.action);
+            saveReviewState();
+            render();
+          });
+        });
+      }
+
+      function bindFileInput(id, handler) {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.addEventListener("change", async (event) => {
+          const files = Array.from((event.target && event.target.files) || []);
+          if (!files.length) return;
+          await handler(files);
+          input.value = "";
+        });
+      }
+
+      async function handleHandoffUpload(files) {
+        const file = files[0];
+        if (!file) return;
+        const text = await file.text();
+        const payload = JSON.parse(text);
+
+        if (payload.schema_version === "vpr_methodist_review_v2" && payload.source_handoff) {
+          state.handoff = payload.source_handoff;
+          window.localStorage.setItem(HANDOFF_KEY, JSON.stringify(state.handoff));
+          state.variants = Array.isArray(payload.variants)
+            ? payload.variants.map((variant) => normalizeVariant({
+                id: variant.id,
+                number: variant.number,
+                status: variant.status,
+                llm_request: variant.llm_request || "",
+                text: variant.text || "",
+                answer: variant.answer || "",
+                generation_comment: variant.generation_comment || "",
+                originality_check: variant.originality_check || null,
+                feedback_rule: variant.feedback_rule || "",
+                created_at: variant.created_at,
+                review: variant.review,
+              }))
+            : [];
+          state.draftNumber = "";
+          state.draftLlmRequest = "";
+          state.draftText = "";
+          state.draftAnswer = "";
+          state.draftGenerationComment = "";
+          state.llmStatus = "";
+          state.originalityStatus = "";
+          state.draftOriginalityCheck = null;
+          ensureLlmRequestFromHandoff();
+          saveReviewState();
+          render();
+          return;
+        }
+
+        state.handoff = payload;
+        window.localStorage.setItem(HANDOFF_KEY, JSON.stringify(state.handoff));
+        state.variants = [];
+        state.draftNumber = "";
+        state.draftLlmRequest = "";
+        state.draftText = "";
+        state.draftAnswer = "";
+        state.draftGenerationComment = "";
+        state.originalityStatus = "";
+        state.draftOriginalityCheck = null;
+        loadReviewState();
+        ensureLlmRequestFromHandoff();
+        render();
+      }
+
+      async function handleVariantUpload(files) {
+        let added = 0;
+        for (const file of files) {
+          const text = await file.text();
+          if (file.name.toLowerCase().endsWith(".json")) {
+            added += importVariantsFromJson(text);
+          } else {
+            const number = numberFromFilename(file.name) || suggestNextSlotNumber();
+            if (slotBlocked(number)) continue;
+            state.variants.push(createVariant({
+              number,
+              text,
+              answer: parseVariantText(text, "").correctAnswer || "",
+              generation_comment: `Импортировано из файла ${file.name}`,
+              originality_check: null,
+            }));
+            added += 1;
+          }
+        }
+        if (added > 0) {
+          saveReviewState();
+          render();
+        }
+      }
+
+      function importVariantsFromJson(text) {
+        const payload = JSON.parse(text);
+        if (payload.schema_version === "vpr_generation_handoff_v1") {
+          state.handoff = payload;
+          window.localStorage.setItem(HANDOFF_KEY, JSON.stringify(state.handoff));
+          state.variants = [];
+          loadReviewState();
+          return 0;
+        }
+
+        const candidates = collectVariantCandidates(payload);
+        let added = 0;
+        candidates.forEach((candidate) => {
+          const number = Number(candidate.number || candidate.slot || candidate.index) || suggestNextSlotNumber();
+          const safeNumber = slotBlocked(number) ? suggestNextSlotNumber() : number;
+          state.variants.push(createVariant({
+            number: safeNumber,
+            text: textFromCandidate(candidate),
+            answer: candidate.answer ?? candidate.correct_answer ?? "",
+            llm_request: candidate.llm_request || "",
+            generation_comment: candidate.generation_comment || candidate.comment || sourceComment(candidate),
+            originality_check: candidate.originality_check || null,
+          }));
+          added += 1;
+        });
+        return added;
+      }
+
+      function collectVariantCandidates(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (Array.isArray(payload.variants)) return payload.variants;
+        if (payload.variant) return [payload.variant];
+        if (payload.prompt || payload.text || payload.answer || payload.choices) return [payload];
+        return [];
+      }
+
+      function textFromCandidate(candidate) {
+        if (candidate.text) return candidate.text;
+        if (candidate.prompt) {
+          const lines = [candidate.prompt.trim()];
+          const choices = Array.isArray(candidate.choices) ? candidate.choices : [];
+          if (choices.length) {
+            lines.push(choices.map((choice, index) => `${index + 1}) ${choiceText(choice)}`).join("\n"));
+          }
+          if (candidate.answer !== undefined && candidate.answer !== null) {
+            lines.push(`Правильный ответ: ${candidate.answer}`);
+          }
+          return lines.join("\n\n");
+        }
+        return JSON.stringify(candidate, null, 2);
+      }
+
+      function choiceText(choice) {
+        if (typeof choice === "string") return choice;
+        if (!choice || typeof choice !== "object") return String(choice ?? "");
+        return choice.text || choice.label || choice.value || JSON.stringify(choice);
+      }
+
+      function sourceComment(candidate) {
+        if (candidate.variant_id) return `Импортировано из JSON, variant_id: ${candidate.variant_id}`;
+        if (candidate.seed) return `Импортировано из JSON, seed: ${candidate.seed}`;
+        return "Импортировано из JSON";
+      }
+
+      function syncDraft() {
+        state.draftNumber = valueOf("draftNumber");
+        state.draftLlmRequest = valueOf("draftLlmRequest");
+        state.draftText = valueOf("draftText");
+        state.draftAnswer = valueOf("draftAnswer");
+        state.draftGenerationComment = valueOf("draftGenerationComment");
+      }
+
+      async function sendToLlm() {
+        syncDraft();
+        if (!state.draftLlmRequest.trim()) {
+          state.draftLlmRequest = buildLlmRequestText();
+        }
+
+        const requestText = state.draftLlmRequest.trim();
+        if (!requestText) {
+          state.llmStatus = "Нет текста для отправки.";
+          render();
+          return;
+        }
+
+        state.llmStatus = "Отправляю запрос в GPT-5.5...";
+        saveReviewState();
+        render();
+
+        try {
+          const result = await callLlmBackend(requestText);
+          state.draftText = result.text || "";
+          state.llmStatus = `Ответ получен от ${result.model || "LLM"}.`;
+          state.originalityStatus = "";
+          state.draftOriginalityCheck = null;
+          saveReviewState();
+          render();
+        } catch (error) {
+          await copyLlmRequest(requestText, error);
+        }
+      }
+
+      async function callLlmBackend(prompt) {
+        const endpoints = [
+          "/api/llm/generate",
+          "http://127.0.0.1:8787/api/llm/generate",
+        ];
+        let lastError = null;
+
+        for (const endpoint of endpoints) {
+          try {
+            const response = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                prompt,
+                model: "gpt-5.5",
+              }),
+            });
+
+            if ([404, 405, 501].includes(response.status)) {
+              lastError = new Error(`endpoint недоступен: ${endpoint}`);
+              continue;
+            }
+
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) {
+              throw new Error(payload.error || `ошибка LLM-бэкенда: ${response.status}`);
+            }
+            if (!payload.text) {
+              throw new Error("LLM вернула пустой ответ");
+            }
+            return payload;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+
+        throw lastError || new Error("локальный LLM-бэкенд недоступен");
+      }
+
+      async function copyLlmRequest(requestText, error) {
+        let copied = false;
+        if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(requestText);
+            copied = true;
+          } catch (_copyError) {
+            copied = false;
+          }
+        }
+
+        const reason = error && error.message ? ` Причина: ${error.message}` : "";
+        state.llmStatus = copied
+          ? `Не удалось получить ответ автоматически.${reason} Запрос скопирован для ручной вставки.`
+          : `Не удалось получить ответ автоматически.${reason} Скопируйте запрос из поля вручную.`;
+        saveReviewState();
+        render();
+      }
+
+      async function checkDraftOriginality() {
+        syncDraft();
+        const text = state.draftText.trim();
+        if (!text) {
+          state.originalityStatus = "Нет текста для проверки.";
+          render();
+          return;
+        }
+
+        state.originalityStatus = "Проверяю оригинальность...";
+        saveReviewState();
+        render();
+
+        try {
+          const result = await callOriginalityBackend(text);
+          state.draftOriginalityCheck = {
+            ...result,
+            checked_at: new Date().toISOString(),
+          };
+          state.originalityStatus = formatOriginalityCheck(state.draftOriginalityCheck);
+          saveReviewState();
+          render();
+        } catch (error) {
+          const reason = error && error.message ? error.message : "локальный бэкенд недоступен";
+          state.draftOriginalityCheck = {
+            ok: null,
+            status: "error",
+            reason,
+            checked_at: new Date().toISOString(),
+          };
+          state.originalityStatus = `Проверка не выполнена: ${reason}`;
+          saveReviewState();
+          render();
+        }
+      }
+
+      async function callOriginalityBackend(text) {
+        const endpoints = [
+          "/api/originality/check",
+          "http://127.0.0.1:8787/api/originality/check",
+        ];
+        let lastError = null;
+
+        for (const endpoint of endpoints) {
+          try {
+            const response = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ text }),
+            });
+
+            if ([404, 405, 501].includes(response.status)) {
+              lastError = new Error(`endpoint недоступен: ${endpoint}`);
+              continue;
+            }
+
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) {
+              throw new Error(payload.error || `ошибка проверки: ${response.status}`);
+            }
+            return payload;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+
+        throw lastError || new Error("endpoint проверки недоступен");
+      }
+
+      function buildLlmRequestText() {
+        const handoff = state.handoff || {};
+        const task = handoff.task || {};
+        const boundaries = handoff.boundaries || {};
+        const requirements = handoff.generation_requirements || {};
+        const spec = handoff.generation_spec || {};
+        const contract = handoff.llm_contract || {};
+
+        return [
+          "Задача: сгенерировать вариант ВПР для методистского контура.",
+          "",
+          `Задание: ${task.task_id || ""}`,
+          `Класс: ${task.grade || ""}`,
+          `Тема: ${task.official_topic || task.demo_example_summary || ""}`,
+          `Проверяемый навык: ${task.checked_skill || ""}`,
+          `Формат ответа: ${task.answer_format || task.response_type || ""}`,
+          "",
+          "Эталонная задача:",
+          task.demo_example || task.demo_example_summary || "",
+          "",
+          "Что можно менять:",
+          formatTextList(boundaries.mutable_elements),
+          "",
+          "Что нельзя менять:",
+          formatTextList(boundaries.immutable_elements),
+          "",
+          "Правило ответа:",
+          requirements.answer_rule || spec.answer_algorithm || "",
+          "",
+          "Что LLM может:",
+          formatTextList(contract.allowed || spec.llm_allowed),
+          "",
+          "Что LLM нельзя:",
+          formatTextList(contract.forbidden || spec.llm_forbidden),
+          "",
+          "Верни результат в таком виде:",
+          "1. Полный текст варианта.",
+          "2. Эталонный ответ в формате ВПР.",
+          "3. Короткий комментарий: какие слоты заполнены и что нужно проверить методисту.",
+        ].join("\n");
+      }
+
+      function formatTextList(value) {
+        if (Array.isArray(value)) {
+          return value.length ? value.map((item) => `- ${item}`).join("\n") : "- нет данных";
+        }
+        return value || "нет данных";
+      }
+
+      function addDraftVariant() {
+        const parsed = parseVariantText(state.draftText, state.draftAnswer);
+        const number = Number(state.draftNumber) || suggestNextSlotNumber();
+        if (slotBlocked(number)) {
+          window.alert("Этот номер уже есть в работе или принят. Для замены брака используйте свободный номер из брака.");
+          return false;
+        }
+        state.variants.push(createVariant({
+          number,
+          llm_request: state.draftLlmRequest.trim(),
+          text: state.draftText.trim(),
+          answer: state.draftAnswer.trim() || parsed.correctAnswer || "",
+          generation_comment: state.draftGenerationComment.trim(),
+          originality_check: state.draftOriginalityCheck,
+        }));
+        state.draftNumber = "";
+        state.draftLlmRequest = "";
+        state.draftText = "";
+        state.draftAnswer = "";
+        state.draftGenerationComment = "";
+        state.originalityStatus = "";
+        state.draftOriginalityCheck = null;
+        return true;
+      }
+
+      function createVariant(input) {
+        const createdAt = new Date().toISOString();
+        return normalizeVariant({
+          id: `variant-${createdAt}-${Math.random().toString(16).slice(2, 8)}`,
+          number: Number(input.number) || suggestNextSlotNumber(),
+          status: input.status || "work",
+          llm_request: String(input.llm_request || "").trim(),
+          text: String(input.text || "").trim(),
+          answer: input.answer === undefined || input.answer === null ? "" : String(input.answer).trim(),
+          generation_comment: String(input.generation_comment || "").trim(),
+          originality_check: input.originality_check || null,
+          feedback_rule: "",
+          created_at: createdAt,
+          review: {
+            status: "needs_review",
+            status_label: "Требует проверки",
+            comment: "",
+            reviewer_role: "methodist",
+            reviewed_at: null,
+          },
+        });
+      }
+
+      function setVariantStatus(variant, status) {
+        variant.status = status;
+        variant.review.status = status === "work" ? "needs_review" : status;
+        variant.review.status_label = statusLabel(status);
+        variant.review.reviewed_at = status === "work" ? null : new Date().toISOString();
+      }
+
+      function buildReviewPayload() {
+        normalizeAllVariants();
+        const counts = countByStatus();
+        return {
+          schema_version: "vpr_methodist_review_v2",
+          created_at: new Date().toISOString(),
+          source_handoff: state.handoff,
+          summary: {
+            target_accepted: TARGET_ACCEPTED,
+            total: state.variants.length,
+            in_work: counts.work,
+            accepted: counts.accepted,
+            rejected: counts.rejected,
+            coverage: buildCoverageRows(),
+          },
+          variants: state.variants.map((variant) => {
+            const parsed = parseVariantText(variant.text || "", variant.answer);
+            return {
+              id: variant.id,
+              number: variant.number,
+              filename: filenameForVariant(variant),
+              status: variant.status,
+              status_label: statusLabel(variant.status),
+              text: variant.text,
+              parsed,
+              answer: variant.answer || parsed.correctAnswer || "",
+              llm_request: variant.llm_request || "",
+              generation_comment: variant.generation_comment,
+              originality_check: variant.originality_check || null,
+              feedback_rule: variant.feedback_rule || "",
+              created_at: variant.created_at,
+              review: variant.review,
+            };
+          }),
+        };
+      }
+
+      function loadReviewState() {
+        if (!state.handoff) return;
+        const raw = window.localStorage.getItem(reviewStorageKey());
+        if (!raw) return;
+        try {
+          const saved = JSON.parse(raw);
+          state.variants = Array.isArray(saved.variants) ? saved.variants : [];
+          state.draftNumber = saved.draftNumber || "";
+          state.draftLlmRequest = saved.draftLlmRequest || "";
+          state.draftText = saved.draftText || "";
+          state.draftAnswer = saved.draftAnswer || "";
+          state.draftGenerationComment = saved.draftGenerationComment || "";
+          state.originalityStatus = saved.originalityStatus || "";
+          state.draftOriginalityCheck = saved.draftOriginalityCheck || null;
+        } catch (_error) {
+          state.variants = [];
+        }
+      }
+
+      function ensureLlmRequestFromHandoff() {
+        if (!state.handoff) return;
+        if (String(state.draftLlmRequest || "").trim()) return;
+        state.draftLlmRequest = buildLlmRequestText();
+      }
+
+      function saveReviewState() {
+        if (!state.handoff) return;
+        window.localStorage.setItem(
+          reviewStorageKey(),
+          JSON.stringify({
+            variants: state.variants,
+            draftNumber: state.draftNumber,
+            draftLlmRequest: state.draftLlmRequest,
+            draftText: state.draftText,
+            draftAnswer: state.draftAnswer,
+            draftGenerationComment: state.draftGenerationComment,
+            originalityStatus: state.originalityStatus,
+            draftOriginalityCheck: state.draftOriginalityCheck,
+          }),
+        );
+      }
+
+      function normalizeAllVariants() {
+        state.variants = state.variants.map(normalizeVariant);
+      }
+
+      function normalizeVariant(variant) {
+        const review = variant.review && typeof variant.review === "object" ? variant.review : {};
+        const status = variant.status || review.status || "work";
+        variant.status = ["work", "accepted", "rejected"].includes(status) ? status : "work";
+        variant.id = variant.id || `variant-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+        variant.number = Number(variant.number) || suggestNextSlotNumber();
+        variant.llm_request = variant.llm_request || "";
+        variant.text = variant.text || "";
+        variant.answer = variant.answer === undefined || variant.answer === null ? "" : String(variant.answer);
+        variant.generation_comment = variant.generation_comment || "";
+        variant.originality_check = variant.originality_check || null;
+        variant.feedback_rule = variant.feedback_rule || "";
+        variant.created_at = variant.created_at || new Date().toISOString();
+        variant.review = {
+          status: variant.status === "work" ? "needs_review" : variant.status,
+          status_label: statusLabel(variant.status),
+          comment: review.comment || "",
+          reviewer_role: review.reviewer_role || "methodist",
+          reviewed_at: review.reviewed_at || null,
+          updated_at: review.updated_at || null,
+        };
+        return variant;
+      }
+
+      function parseVariantText(text, fallbackAnswer) {
+        const raw = String(text || "").trim();
+        const lines = raw.split(/\r?\n/);
+        const blocks = [];
+        let current = [];
+        lines.forEach((line) => {
+          const trimmedRight = line.replace(/\s+$/g, "");
+          if (trimmedRight.trim()) {
+            current.push(trimmedRight);
+          } else if (current.length) {
+            blocks.push(current);
+            current = [];
+          }
+        });
+        if (current.length) blocks.push(current);
+
+        let meta = "";
+        let condition = "";
+        let question = "";
+        let correctAnswer = String(fallbackAnswer || "").trim();
+        let options = [];
+
+        blocks.forEach((block) => {
+          const joined = block.join("\n").trim();
+          if (!meta && block.length === 1 && block[0].trim().startsWith("#")) {
+            meta = block[0].replace(/^#\s*/, "").trim();
+            return;
+          }
+          const answerMatch = joined.match(/^Правильный ответ:\s*(.+?)\s*$/i);
+          if (answerMatch) {
+            correctAnswer = answerMatch[1].trim();
+            return;
+          }
+          if (block.every((line) => /^\s*\d+[\).]\s+.+$/.test(line))) {
+            options = block.map((line) => {
+              const match = line.match(/^\s*(\d+)[\).]\s+(.+)$/);
+              return {
+                number: match ? Number(match[1]) : options.length + 1,
+                text: match ? match[2].trim() : line.trim(),
+              };
+            });
+            return;
+          }
+          if (!condition) {
+            condition = joined;
+          } else if (!question) {
+            question = joined;
+          } else {
+            condition += `\n\n${joined}`;
+          }
+        });
+
+        return {
+          raw,
+          meta,
+          combination: combinationFromMeta(meta),
+          condition,
+          question,
+          options,
+          correctAnswer,
+        };
+      }
+
+      function combinationFromMeta(meta) {
+        const value = String(meta || "");
+        const exact = value.match(/СОЧ\s*=\s*([А-ЯA-Z0-9]+)/i);
+        if (exact) return exact[1].toUpperCase();
+        const withPrefix = value.match(/СОЧ[-\s]*([А-ЯA-Z0-9]+)/i);
+        if (withPrefix) return withPrefix[1].toUpperCase();
+        return "";
+      }
+
+      function buildCoverageRows() {
+        const known = knownCombinationsForTask();
+        const map = new Map();
+        known.forEach((combo) => {
+          map.set(combo.code, {
+            code: combo.code,
+            label: combo.label,
+            target: combo.target,
+            work: 0,
+            accepted: 0,
+            rejected: 0,
+          });
+        });
+
+        state.variants.forEach((variant) => {
+          const parsed = parseVariantText(variant.text || "", variant.answer);
+          const code = parsed.combination || "";
+          if (!code) return;
+          if (!map.has(code)) {
+            map.set(code, {
+              code,
+              label: "Найдено в мета-строке",
+              target: "",
+              work: 0,
+              accepted: 0,
+              rejected: 0,
+            });
+          }
+          const row = map.get(code);
+          if (variant.status === "accepted") row.accepted += 1;
+          else if (variant.status === "rejected") row.rejected += 1;
+          else row.work += 1;
+        });
+
+        return Array.from(map.values());
+      }
+
+      function knownCombinationsForTask() {
+        const task = state.handoff && state.handoff.task ? state.handoff.task : {};
+        const topic = String(task.official_topic || "").toLowerCase();
+        if (task.task_id === "7.2" || topic.includes("файлов") || topic.includes("путь к файлу")) {
+          return TASK_02_COMBINATIONS;
+        }
+        return [];
+      }
+
+      function countByStatus() {
+        return {
+          work: state.variants.filter((variant) => variant.status === "work").length,
+          accepted: state.variants.filter((variant) => variant.status === "accepted").length,
+          rejected: state.variants.filter((variant) => variant.status === "rejected").length,
+        };
+      }
+
+      function statusLabel(status) {
+        const labels = {
+          work: "Требует проверки",
+          needs_review: "Требует проверки",
+          accepted: "Принято",
+          rejected: "Брак",
+        };
+        return labels[status] || "Требует проверки";
+      }
+
+      function formatOriginalityCheck(check) {
+        if (!check) return "";
+        if (check.status === "error") {
+          return `Проверка не выполнена: ${check.reason || "нет причины"}`;
+        }
+        if (check.ok === true || check.status === "passed") {
+          return "ОК: дословных совпадений полных путей с пособием не найдено.";
+        }
+        if (check.ok === false || check.status === "failed" || check.similar) {
+          return `Совпадение с пособием: ${check.reason || "найдено дословное совпадение"}`;
+        }
+        return check.reason || "Результат проверки неизвестен.";
+      }
+
+      function formatAnswerRule(task, requirements) {
+        const structure = requirements.answer_structure || {};
+        const rows = [
+          `Проверяемый навык: ${task.checked_skill || "нет данных"}`,
+          `Формат ответа: ${task.answer_format || task.response_type || "нет данных"}`,
+          `Правило ответа: ${requirements.answer_rule || "нет данных"}`,
+        ];
+        if (structure.has_options) {
+          rows.push(`Вариантов ответа: ${structure.option_count ?? "нет данных"}`);
+          rows.push(`Правильных: ${structure.correct_count ?? "нет данных"}`);
+          rows.push(`Неправильных: ${structure.incorrect_count ?? "нет данных"}`);
+        }
+        const focus = requirements.validation_focus || [];
+        if (focus.length) rows.push(`Проверить: ${focus.join("; ")}`);
+        return rows.join("\n");
+      }
+
+      function officialAnswerValue(task) {
+        const answer = task.official_answer || {};
+        if (answer.value !== undefined && answer.value !== null) return String(answer.value);
+        return "";
+      }
+
+      function slotBlocked(number) {
+        return state.variants.some((variant) =>
+          Number(variant.number) === Number(number) &&
+          (variant.status === "work" || variant.status === "accepted")
+        );
+      }
+
+      function suggestNextSlotNumber() {
+        const occupied = new Set(
+          state.variants
+            .filter((variant) => variant.status === "work" || variant.status === "accepted")
+            .map((variant) => Number(variant.number))
+            .filter(Boolean),
+        );
+        for (let number = 1; number <= TARGET_ACCEPTED; number += 1) {
+          if (!occupied.has(number)) return number;
+        }
+        const max = state.variants.reduce((current, variant) => Math.max(current, Number(variant.number) || 0), 0);
+        return max + 1;
+      }
+
+      function filenameForVariant(variant) {
+        const base = `${variant.number}.txt`;
+        if (variant.status === "accepted") return `генерация/принято/${base}`;
+        if (variant.status === "rejected") return `генерация/брак/${base}`;
+        return `генерация/${base}`;
+      }
+
+      function numberFromFilename(name) {
+        const match = String(name || "").match(/^(\d+)/);
+        return match ? Number(match[1]) : null;
+      }
+
+      function reviewStorageKey() {
+        const taskId = state.handoff && state.handoff.task ? state.handoff.task.task_id : "unknown";
+        return `${REVIEW_PREFIX}${taskId}`;
+      }
+
+      function findVariant(id) {
+        return state.variants.find((variant) => variant.id === id);
+      }
+
+      function meta(label, value) {
+        return `
+          <div class="meta">
+            <div class="meta-label">${escapeHtml(label)}</div>
+            <div class="meta-value">${escapeHtml(value ?? "")}</div>
+          </div>
+        `;
+      }
+
+      function list(items) {
+        if (Array.isArray(items)) {
+          if (!items.length) return `<div class="empty">Нет данных</div>`;
+          return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+        }
+        return `<div class="text-box">${escapeHtml(items || "Нет данных")}</div>`;
+      }
+
+      function valueOf(id) {
+        const element = document.getElementById(id);
+        return element ? element.value : "";
+      }
+
+      function handoffFilename() {
+        const taskId = state.handoff && state.handoff.task ? state.handoff.task.task_id : "task";
+        return `handoff_${taskId}.json`;
+      }
+
+      function reviewFilename() {
+        const taskId = state.handoff && state.handoff.task ? state.handoff.task.task_id : "task";
+        return `methodist_overview_${taskId}.json`;
+      }
+
+      function downloadJson(data, filename) {
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json;charset=utf-8",
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function escapeAttr(value) {
+        return escapeHtml(value).replaceAll("`", "&#096;");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1861 @@
+{
+  "schema_version": "1.0",
+  "title": "Единый JSON-источник по ВПР информатика 7 класс",
+  "purpose": "Самодостаточная структурированная спецификация заданий ВПР: официальные данные из PDF, аналитические поля, генераторные требования и покрытие прототипом.",
+  "derived_from": {
+    "base_json": "поля_анализа_ВПР_7_8.json",
+    "enrichment_json": "обогащение_ВПР_7_8.json",
+    "official_sources": [
+      "VPR_INF-7_DEMO_2026.pdf",
+      "VPR_INF-7_Opisanie_2026.pdf",
+      "VPR_INF-8_DEMO_2026.pdf",
+      "VPR_INF-8_Opisanie_2026.pdf"
+    ]
+  },
+  "difficulty_levels": {
+    "B": "базовый",
+    "P": "повышенный"
+  },
+  "exam_structure": {
+    "7": {
+      "grade": 7,
+      "official_total_tasks": 15,
+      "max_primary_score": 19,
+      "parts": [
+        {
+          "part": 1,
+          "tasks": "1-12",
+          "time_limit_minutes": 45,
+          "mode": "paper"
+        },
+        {
+          "part": 2,
+          "tasks": "13-15",
+          "time_limit_minutes": 45,
+          "mode": "computer"
+        }
+      ],
+      "score_to_mark": [
+        {
+          "mark": 2,
+          "score_range": "0-5"
+        },
+        {
+          "mark": 3,
+          "score_range": "6-10"
+        },
+        {
+          "mark": 4,
+          "score_range": "11-15"
+        },
+        {
+          "mark": 5,
+          "score_range": "16-19"
+        }
+      ]
+    }
+  },
+  "source_files": [
+    "VPR_INF-7_DEMO_2026.pdf",
+    "VPR_INF-7_Opisanie_2026.pdf"
+  ],
+  "tasks": [
+    {
+      "task_id": "7.1",
+      "official_topic": "Основные компоненты компьютера и их назначение.",
+      "checked_skill": "Определять устройства ввода, вывода, хранения и обработки информации.",
+      "answer_format": "краткий ответ: последовательность номеров",
+      "demo_example_summary": "Выбрать устройства ввода из списка устройств.",
+      "generation_group": "dictionary",
+      "mutable_elements": [
+        "категория для выбора",
+        "список устройств",
+        "количество неправильных вариантов ответа",
+        "порядок вариантов"
+      ],
+      "immutable_elements": [
+        "однозначная принадлежность устройства категории",
+        "формат ответа номерами",
+        "проверяемый навык классификации устройств"
+      ],
+      "risk": "low",
+      "demo_example": "Выберите устройства ввода информации и запишите в ответе их номера в порядке возрастания.\n\n1) сканер\n2) принтер\n3) процессор\n4) жесткий диск\n5) колонки\n6) микрофон\n7) USB-флеш-накопитель\n8) тачпад",
+      "grade": 7,
+      "official_task_number": "1",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "168",
+        "explanation": {
+          "type": "selected_options",
+          "note": "В ответ записаны номера устройств ввода информации в порядке возрастания.",
+          "items": [
+            {
+              "number": 1,
+              "text": "сканер"
+            },
+            {
+              "number": 6,
+              "text": "микрофон"
+            },
+            {
+              "number": 8,
+              "text": "тачпад"
+            }
+          ]
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точный ответ в требуемом формате, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "target_category",
+          "device_dictionary",
+          "option_count",
+          "distractor_count",
+          "option_order"
+        ],
+        "generation_algorithm": "Выбрать целевую категорию устройств, взять несколько корректных устройств этой категории и неправильные варианты из других категорий, перемешать список.",
+        "answer_algorithm": "Ответом является последовательность номеров устройств целевой категории в возрастающем порядке.",
+        "validation_rules": [
+          "каждое устройство должно иметь ровно одну категорию",
+          "в варианте должен быть хотя бы один правильный ответ",
+          "формат ответа - цифры без разделителей"
+        ],
+        "dedupe_rules": [
+          "не повторять один и тот же набор устройств",
+          "не повторять одинаковый порядок вариантов"
+        ],
+        "llm_allowed": [
+          "пополнять словарь устройств",
+          "предлагать нейтральные неправильные варианты ответа"
+        ],
+        "llm_forbidden": [
+          "назначать правильный ответ без проверки словарем",
+          "добавлять спорные или устаревшие устройства без ревью"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "multi_select_options",
+        "answer_rule": "Нужно выбрать все устройства целевой категории и записать их номера в порядке возрастания.",
+        "answer_structure": {
+          "has_options": true,
+          "option_count": 8,
+          "correct_count": 3,
+          "incorrect_count": 5
+        },
+        "validation_focus": [
+          "ровно 8 вариантов ответа",
+          "ровно 3 правильных варианта",
+          "правильные номера записаны по возрастанию без разделителей"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "простая подстановка",
+          "словарная замена",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.2",
+      "official_topic": "Принципы построения файловых систем. Полное имя файла. Путь к файлу.",
+      "checked_skill": "Восстанавливать путь к файлу по описанию файловой структуры и операции перемещения.",
+      "answer_format": "выбор ответа",
+      "demo_example_summary": "Файл переместили в созданный подкаталог; нужно указать полное имя до перемещения.",
+      "generation_group": "template",
+      "mutable_elements": [
+        "имена папок",
+        "имя файла",
+        "расширение",
+        "глубина пути",
+        "тип операции",
+        "варианты ответа"
+      ],
+      "immutable_elements": [
+        "синтаксис пути",
+        "однозначная операция с файлом",
+        "ровно один правильный вариант"
+      ],
+      "risk": "low",
+      "demo_example": "В некотором каталоге хранился файл Фото.jpg. После того как в этом каталоге создали подкаталог Лето и переместили в него файл Фото.jpg, полное имя файла стало C:\\Документы\\Фотографии\\Лето\\Фото.jpg.\nУкажите полное имя этого файла до перемещения.\n\n1) C:\\Документы\\Фотографии\\\n2) C:\\Документы\\Фотографии\\Фото.jpg\n3) C:\\Фотографии\\Документы\\Фото.jpg\n4) C:\\Фотографии\\Лето\\Фото.jpg",
+      "grade": 7,
+      "official_task_number": "2",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "multiple_choice",
+      "official_answer": {
+        "type": "choice_number",
+        "value": "2",
+        "explanation": {
+          "type": "selected_option",
+          "note": "Выбран полный путь к файлу до перемещения.",
+          "item": {
+            "number": 2,
+            "text": "C:\\Документы\\Фотографии\\Фото.jpg"
+          }
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за выбор единственного правильного варианта, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "drive",
+          "base_path",
+          "file_name",
+          "extension",
+          "new_subfolder",
+          "operation_type",
+          "distractor_patterns"
+        ],
+        "generation_algorithm": "Собрать исходный путь, применить описанную операцию перемещения или создания подкаталога и сформировать варианты ответа.",
+        "answer_algorithm": "Правильный вариант вычисляется обратным применением операции к итоговому полному имени файла.",
+        "validation_rules": [
+          "ровно один вариант должен совпадать с исходным полным именем",
+          "синтаксис пути должен быть единообразным",
+          "имена папок и файлов не должны конфликтовать"
+        ],
+        "dedupe_rules": [
+          "не повторять одинаковую пару исходного и конечного пути",
+          "варьировать глубину пути и имена каталогов"
+        ],
+        "llm_allowed": [
+          "генерировать имена папок и файлов",
+          "предлагать тематически нейтральные названия"
+        ],
+        "llm_forbidden": [
+          "менять проверяемую операцию без отражения в answer_algorithm",
+          "создавать неоднозначные пути"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "single_choice",
+        "answer_rule": "Нужно выбрать один полный путь к файлу до перемещения.",
+        "answer_structure": {
+          "has_options": true,
+          "option_count": 4,
+          "correct_count": 1,
+          "incorrect_count": 3
+        },
+        "validation_focus": [
+          "ровно 4 варианта ответа",
+          "ровно 1 правильный вариант",
+          "неправильные варианты должны быть похожи на пути, но не совпадать с ответом"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "простая подстановка",
+          "шаблонная сборка",
+          "выбор ответа",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.3",
+      "official_topic": "Файлы и папки. Типы файлов. Расширения файлов.",
+      "checked_skill": "Соотносить расширения файлов с типами файлов.",
+      "answer_format": "краткий ответ: последовательность цифр в таблице соответствий",
+      "demo_example_summary": "Сопоставить docx, mp3, png, 7z, rar, jpg, txt с типами файлов.",
+      "generation_group": "dictionary",
+      "mutable_elements": [
+        "набор расширений",
+        "типы файлов",
+        "количество позиций",
+        "порядок расширений",
+        "порядок типов"
+      ],
+      "immutable_elements": [
+        "однозначное соответствие расширение -> тип",
+        "формат ответа последовательностью цифр"
+      ],
+      "risk": "low",
+      "demo_example": "Установите соответствие между расширениями и типами файлов: для каждой позиции первого столбца, обозначенной буквой, подберите соответствующую позицию из второго столбца, обозначенную цифрой.\n\nРАСШИРЕНИЯ:\nА) docx\nБ) mp3\nВ) png\nГ) 7z\nД) rar\nЕ) jpg\nЖ) txt\n\nТИПЫ ФАЙЛОВ:\n1) текстовый файл\n2) звуковой файл\n3) архив\n4) графический файл\n\nЗапишите в таблицу выбранные цифры под соответствующими буквами.",
+      "grade": 7,
+      "official_task_number": "3",
+      "part": 1,
+      "difficulty_level": "P",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "1243341",
+        "explanation": {
+          "type": "matching",
+          "note": "Цифры записаны под буквами А-Ж в порядке расширений.",
+          "items": [
+            {
+              "label": "А",
+              "source": "docx",
+              "target_number": 1,
+              "target": "текстовый файл"
+            },
+            {
+              "label": "Б",
+              "source": "mp3",
+              "target_number": 2,
+              "target": "звуковой файл"
+            },
+            {
+              "label": "В",
+              "source": "png",
+              "target_number": 4,
+              "target": "графический файл"
+            },
+            {
+              "label": "Г",
+              "source": "7z",
+              "target_number": 3,
+              "target": "архив"
+            },
+            {
+              "label": "Д",
+              "source": "rar",
+              "target_number": 3,
+              "target": "архив"
+            },
+            {
+              "label": "Е",
+              "source": "jpg",
+              "target_number": 4,
+              "target": "графический файл"
+            },
+            {
+              "label": "Ж",
+              "source": "txt",
+              "target_number": 1,
+              "target": "текстовый файл"
+            }
+          ]
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точную последовательность цифр соответствия, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "extension_dictionary",
+          "file_type_labels",
+          "extension_count",
+          "type_order"
+        ],
+        "generation_algorithm": "Выбрать расширения из словаря типов файлов, сформировать таблицу расширений и список типов, перемешать порядок.",
+        "answer_algorithm": "Для каждой буквы расширения найти номер соответствующего типа в текущем списке типов.",
+        "validation_rules": [
+          "каждое расширение должно иметь ровно один тип",
+          "типы должны быть школьно узнаваемыми",
+          "ответ должен иметь длину, равную числу расширений"
+        ],
+        "dedupe_rules": [
+          "не повторять одинаковый набор расширений",
+          "варьировать порядок типов и расширений"
+        ],
+        "llm_allowed": [
+          "пополнять словарь расширений",
+          "помечать расширения типами для последующей проверки"
+        ],
+        "llm_forbidden": [
+          "добавлять неоднозначные расширения без ручной проверки",
+          "рассчитывать итоговую последовательность"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "matching",
+        "answer_rule": "Нужно сопоставить каждое расширение файла с типом файла.",
+        "answer_structure": {
+          "has_options": true,
+          "option_count": 4,
+          "correct_count": null,
+          "incorrect_count": null,
+          "left_count": 7,
+          "right_count": 4,
+          "answer_length_rule": "длина ответа равна 7 цифрам"
+        },
+        "validation_focus": [
+          "каждое расширение имеет ровно один тип",
+          "ответ записан цифрами в порядке букв А-Ж",
+          "типы файлов школьно узнаваемы"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "простая подстановка",
+          "словарная замена",
+          "таблица соответствий",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.4",
+      "official_topic": "Структура веб-адресов.",
+      "checked_skill": "Понимать структуру URL и собирать адрес из фрагментов.",
+      "answer_format": "краткий ответ: последовательность номеров фрагментов",
+      "demo_example_summary": "Собрать URL файла info.docx на сервере test.org по протоколу https.",
+      "generation_group": "template",
+      "mutable_elements": [
+        "protocol",
+        "domain",
+        "path",
+        "file_name",
+        "extension",
+        "разбиение на фрагменты",
+        "порядок фрагментов"
+      ],
+      "immutable_elements": [
+        "валидная структура URL",
+        "однозначная сборка адреса",
+        "формат ответа номерами"
+      ],
+      "risk": "low",
+      "demo_example": "Доступ к файлу info.docx, находящемуся на сервере test.org, осуществляется по протоколу https. Фрагменты адреса файла закодированы цифрами от 1 до 7. Запишите последовательность этих цифр, кодирующую адрес указанного файла в сети Интернет.\n\n1) test\n2) ://\n3) info.\n4) .org\n5) docx\n6) /\n7) https",
+      "grade": 7,
+      "official_task_number": "4",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "7214635",
+        "explanation": {
+          "type": "ordered_fragments",
+          "note": "Номера фрагментов записаны в порядке сборки полного URL.",
+          "assembled": "https://test.org/info.docx",
+          "items": [
+            {
+              "number": 7,
+              "text": "https"
+            },
+            {
+              "number": 2,
+              "text": "://"
+            },
+            {
+              "number": 1,
+              "text": "test"
+            },
+            {
+              "number": 4,
+              "text": ".org"
+            },
+            {
+              "number": 6,
+              "text": "/"
+            },
+            {
+              "number": 3,
+              "text": "info."
+            },
+            {
+              "number": 5,
+              "text": "docx"
+            }
+          ]
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точную последовательность номеров фрагментов URL, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "protocol",
+          "domain_parts",
+          "path_parts",
+          "file_name",
+          "extension",
+          "fragment_split_strategy"
+        ],
+        "generation_algorithm": "Собрать валидный URL из протокола, сервера, пути и файла, затем разрезать URL на фрагменты и перемешать их.",
+        "answer_algorithm": "Ответом является последовательность номеров фрагментов в порядке сборки полного URL.",
+        "validation_rules": [
+          "URL должен собираться единственным способом",
+          "каждый фрагмент должен использоваться один раз",
+          "протокол и разделители должны быть корректными"
+        ],
+        "dedupe_rules": [
+          "не повторять одинаковый URL",
+          "не повторять одинаковое разбиение на фрагменты"
+        ],
+        "llm_allowed": [
+          "генерировать домены",
+          "генерировать имена файлов и папок",
+          "расширять списки расширений"
+        ],
+        "llm_forbidden": [
+          "генерировать ответ",
+          "создавать фрагменты, допускающие несколько сборок"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "ordered_fragments",
+        "answer_rule": "Нужно восстановить URL из всех фрагментов.",
+        "answer_structure": {
+          "has_options": true,
+          "option_count": 7,
+          "correct_count": null,
+          "incorrect_count": null,
+          "fragment_count": 7,
+          "answer_length_rule": "длина ответа равна 7 цифрам"
+        },
+        "validation_focus": [
+          "каждый фрагмент используется один раз",
+          "URL собирается единственным способом",
+          "ответ записан номерами фрагментов без разделителей"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "простая подстановка",
+          "шаблонная сборка",
+          "сборка фрагментов",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.5",
+      "official_topic": "Обработка информации.",
+      "checked_skill": "Решать логическую задачу на сопоставление объектов по условиям.",
+      "answer_format": "краткий ответ: последовательность цифр в таблице соответствий",
+      "demo_example_summary": "Сопоставить имена девочек и фамилии по условию о первых буквах.",
+      "generation_group": "solver",
+      "mutable_elements": [
+        "имена",
+        "фамилии",
+        "контекст",
+        "условия",
+        "количество объектов"
+      ],
+      "immutable_elements": [
+        "единственное решение",
+        "соответствие формату ВПР",
+        "логическая разрешимость без внешних знаний"
+      ],
+      "risk": "medium",
+      "demo_example": "На выставку пришли три девочки: Мария, Ирина, Светлана. Фамилии девочек - Миронова, Иванова, Сергеева. Светлана обратила внимание Ивановой на то, что ни у одной из них первая буква имени и первая буква фамилии не совпадают.\nКакая фамилия у каждой девочки? Для каждого имени девочки укажите ее фамилию.\n\nИМЕНА:\nА) Мария\nБ) Ирина\nВ) Светлана\n\nФАМИЛИИ:\n1) Миронова\n2) Иванова\n3) Сергеева\n\nЗапишите в таблицу выбранные цифры под соответствующими буквами.",
+      "grade": 7,
+      "official_task_number": "5",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "231",
+        "explanation": {
+          "type": "matching",
+          "note": "Цифры записаны под именами А-В в порядке таблицы.",
+          "items": [
+            {
+              "label": "А",
+              "source": "Мария",
+              "target_number": 2,
+              "target": "Иванова"
+            },
+            {
+              "label": "Б",
+              "source": "Ирина",
+              "target_number": 3,
+              "target": "Сергеева"
+            },
+            {
+              "label": "В",
+              "source": "Светлана",
+              "target_number": 1,
+              "target": "Миронова"
+            }
+          ]
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точную последовательность цифр соответствия, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "names",
+          "surnames",
+          "constraints",
+          "context"
+        ],
+        "generation_algorithm": "Сформировать задачу на соответствие имен и фамилий с набором ограничений.",
+        "answer_algorithm": "Перебрать все перестановки фамилий и выбрать единственное соответствие, удовлетворяющее ограничениям.",
+        "validation_rules": [
+          "решение должно быть единственным",
+          "условия не должны требовать внешних знаний",
+          "ответ должен соответствовать порядку имен в таблице"
+        ],
+        "dedupe_rules": [
+          "не повторять одинаковые множества имен и фамилий",
+          "варьировать типы ограничений"
+        ],
+        "llm_allowed": [
+          "предлагать имена, фамилии и бытовые контексты",
+          "черново формулировать условия"
+        ],
+        "llm_forbidden": [
+          "оставлять условие без проверки решателем",
+          "придумывать ответ без перебора"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "matching",
+        "answer_rule": "Нужно сопоставить имена и фамилии по условиям.",
+        "answer_structure": {
+          "has_options": true,
+          "option_count": 3,
+          "correct_count": null,
+          "incorrect_count": null,
+          "left_count": 3,
+          "right_count": 3,
+          "answer_length_rule": "длина ответа равна 3 цифрам"
+        },
+        "validation_focus": [
+          "решение должно быть единственным",
+          "условия не требуют внешних знаний",
+          "ответ записан цифрами в порядке имен"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": false,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Не готово для генерации первым контуром.",
+        "cannot_generate_reason": "Нужен решатель, чтобы подтвердить правильность и единственность соответствия.",
+        "complexity_tags": [
+          "не простая подстановка",
+          "нужен решатель",
+          "контроль единственности ответа",
+          "таблица соответствий"
+        ],
+        "needed_for_safe_generation": [
+          "алгоритм проверки ответа",
+          "контроль единственности решения",
+          "ревью методиста"
+        ]
+      },
+      "generation_route": "llm_assisted",
+      "generation_status": "planned",
+      "generation_complexity": "medium",
+      "generation_risk_reason": [
+        "средний риск: нужен решатель, дополнительная логика проверки или контроль неоднозначностей",
+        "нужен решатель для подтверждения правильного ответа"
+      ],
+      "generation_blockers": [
+        "пока не реализована безопасная генерация этого типа задания",
+        "нужен решатель для автоматического подтверждения ответа"
+      ],
+      "generation_recommendation": "передавать в методистский контур как LLM-assisted черновик с обязательным ревью и последующей валидацией"
+    },
+    {
+      "task_id": "7.6",
+      "official_topic": "Кодирование и декодирование сообщений по кодовой таблице.",
+      "checked_skill": "Декодировать сообщение по заданным кодовым словам.",
+      "answer_format": "краткий ответ: расшифрованное слово/сообщение",
+      "demo_example_summary": "Расшифровать радиограмму по азбуке Морзе при потерянном разбиении на буквы.",
+      "generation_group": "solver",
+      "mutable_elements": [
+        "алфавит",
+        "кодовые слова",
+        "исходное сообщение",
+        "тип кода",
+        "длина сообщения"
+      ],
+      "immutable_elements": [
+        "декодируемость",
+        "единственный ответ",
+        "кодовая таблица дана полностью"
+      ],
+      "risk": "medium",
+      "demo_example": "От разведчика была получена следующая радиограмма, зашифрованная с использованием азбуки Морзе:\n•––••–••–•–––––\n\nПри передаче радиограммы было потеряно разбиение на буквы, но известно, что в радиограмме использовались только следующие буквы:\n\nА: •–\nВ: •––\nЛ: •–••\nО: –––\nП: •––•\nР: •–•\n\nРасшифруйте радиограмму. Запишите в ответе расшифрованную радиограмму.",
+      "grade": 7,
+      "official_task_number": "6",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "право",
+        "explanation": {
+          "type": "decoded_message",
+          "note": "Расшифрованная радиограмма.",
+          "text": "право"
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точную расшифровку сообщения, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "alphabet",
+          "code_table",
+          "source_message",
+          "message_length",
+          "decode_direction"
+        ],
+        "generation_algorithm": "Выбрать кодовую таблицу и исходное сообщение, склеить кодовые слова без разделителей.",
+        "answer_algorithm": "Декодировать строку по таблице и проверить, что существует ровно одна расшифровка.",
+        "validation_rules": [
+          "расшифровка должна быть единственной",
+          "все символы сообщения должны присутствовать в таблице",
+          "ответ должен быть словом или коротким сообщением"
+        ],
+        "dedupe_rules": [
+          "не повторять одинаковую кодовую строку",
+          "варьировать таблицу и сообщение"
+        ],
+        "llm_allowed": [
+          "предлагать короткие слова для сообщений"
+        ],
+        "llm_forbidden": [
+          "генерировать неравномерный код без проверки единственности",
+          "считать правильный ответ вместо декодера"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "text_exact",
+        "answer_rule": "Нужно записать расшифрованное слово или сообщение.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "расшифровка должна быть единственной",
+          "все символы сообщения есть в таблице кодов"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": false,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Не готово для генерации первым контуром.",
+        "cannot_generate_reason": "Нужен алгоритм декодирования, чтобы подтвердить единственность расшифровки.",
+        "complexity_tags": [
+          "не простая подстановка",
+          "нужен решатель",
+          "контроль единственности ответа"
+        ],
+        "needed_for_safe_generation": [
+          "алгоритм декодирования",
+          "контроль единственности расшифровки",
+          "ревью методиста"
+        ]
+      },
+      "generation_route": "llm_assisted",
+      "generation_status": "planned",
+      "generation_complexity": "medium",
+      "generation_risk_reason": [
+        "средний риск: нужен решатель, дополнительная логика проверки или контроль неоднозначностей",
+        "нужен решатель для подтверждения правильного ответа"
+      ],
+      "generation_blockers": [
+        "пока не реализована безопасная генерация этого типа задания",
+        "нужен решатель для автоматического подтверждения ответа"
+      ],
+      "generation_recommendation": "передавать в методистский контур как LLM-assisted черновик с обязательным ревью и последующей валидацией"
+    },
+    {
+      "task_id": "7.7",
+      "official_topic": "Информационный объем данных. Единицы измерения.",
+      "checked_skill": "Оперировать единицами измерения объема информации.",
+      "answer_format": "краткий ответ: число",
+      "demo_example_summary": "Сколько файлов заданного размера поместится на носителе заданного объема.",
+      "generation_group": "formula",
+      "mutable_elements": [
+        "объем носителя",
+        "размер файла",
+        "единицы измерения",
+        "тип файла/носителя"
+      ],
+      "immutable_elements": [
+        "правила перевода единиц",
+        "числовой формат ответа"
+      ],
+      "risk": "low",
+      "demo_example": "Сколько видеофайлов размером 512 Мбайт может уместиться на Flash-карте объемом 4 Гбайт?",
+      "grade": 7,
+      "official_task_number": "7",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "8",
+        "explanation": {
+          "type": "calculation",
+          "note": "4 Гбайт = 4096 Мбайт; 4096 / 512 = 8 файлов."
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точное числовое значение без единиц измерения, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "storage_size",
+          "storage_unit",
+          "file_size",
+          "file_unit",
+          "conversion_base"
+        ],
+        "generation_algorithm": "Выбрать объем носителя и размер файла так, чтобы результат был целым или контролируемо округлялся по условию.",
+        "answer_algorithm": "Перевести величины к одной единице и вычислить количество файлов или объем.",
+        "validation_rules": [
+          "ответ должен быть однозначным",
+          "правило перевода единиц должно быть стандартным для ВПР",
+          "единицы измерения в ответе не пишутся"
+        ],
+        "dedupe_rules": [
+          "варьировать единицы и числовые параметры",
+          "не повторять одинаковое отношение величин"
+        ],
+        "llm_allowed": [
+          "не требуется"
+        ],
+        "llm_forbidden": [
+          "считать ответ",
+          "менять единицы без пересчета"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "numeric_exact",
+        "answer_rule": "Нужно записать одно число без единиц измерения.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "ответ должен быть целым положительным числом",
+          "единицы измерения согласованы"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "формульный расчет",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.8",
+      "official_topic": "Мощность алфавита, количество символов, информационный объем сообщения.",
+      "checked_skill": "Вычислять информационный объем сообщения по мощности алфавита и длине сообщения.",
+      "answer_format": "краткий ответ: число",
+      "demo_example_summary": "Сообщение из 40 символов в 32-символьном алфавите; найти объем в байтах.",
+      "generation_group": "formula",
+      "mutable_elements": [
+        "мощность алфавита",
+        "количество символов",
+        "единица ответа"
+      ],
+      "immutable_elements": [
+        "формула I = K * i",
+        "корректная глубина кодирования",
+        "числовой ответ"
+      ],
+      "risk": "low",
+      "demo_example": "Сообщение, записанное буквами 32-символьного алфавита, содержит 40 символов. Чему равен информационный объем этого сообщения в байтах? Единицы измерения писать не нужно.",
+      "grade": 7,
+      "official_task_number": "8",
+      "part": 1,
+      "difficulty_level": "P",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "25",
+        "explanation": {
+          "type": "calculation",
+          "note": "32-символьный алфавит кодирует символ 5 битами; 40 * 5 = 200 бит = 25 байт."
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точное числовое значение без единиц измерения, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "alphabet_power",
+          "symbol_count",
+          "target_unit"
+        ],
+        "generation_algorithm": "Выбрать мощность алфавита как степень двойки и длину сообщения.",
+        "answer_algorithm": "Вычислить бит на символ как log2(alphabet_power), умножить на длину и перевести в требуемую единицу.",
+        "validation_rules": [
+          "мощность алфавита должна давать целое число бит на символ",
+          "итоговый ответ должен быть целым",
+          "ответ без единиц измерения"
+        ],
+        "dedupe_rules": [
+          "не повторять пару мощность-количество символов",
+          "варьировать целевую единицу"
+        ],
+        "llm_allowed": [
+          "не требуется"
+        ],
+        "llm_forbidden": [
+          "считать ответ",
+          "использовать нецелевую формулу"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "numeric_exact",
+        "answer_rule": "Нужно записать информационный объем в байтах одним числом.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "ответ должен быть целым числом байт",
+          "мощность алфавита должна давать целое число бит на символ"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "формульный расчет",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.9",
+      "official_topic": "Скорость передачи данных. Единицы скорости передачи.",
+      "checked_skill": "Вычислять объем, скорость или время передачи с переводом единиц.",
+      "answer_format": "краткий ответ: число",
+      "demo_example_summary": "По скорости в бит/с и времени найти размер файла в Кбайт.",
+      "generation_group": "formula",
+      "mutable_elements": [
+        "скорость",
+        "время",
+        "объем",
+        "единицы измерения",
+        "что требуется найти"
+      ],
+      "immutable_elements": [
+        "формула связи величин",
+        "корректный перевод бит/байт/Кбайт",
+        "числовой формат ответа"
+      ],
+      "risk": "low",
+      "demo_example": "Скорость передачи данных через некоторое соединение равна 2 048 000 бит/c. Передача файла через данное соединение заняла 8 секунд. Определите размер файла в Кбайт. В ответе укажите одно число - размер файла в Кбайт. Единицы измерения писать не нужно.",
+      "grade": 7,
+      "official_task_number": "9",
+      "part": 1,
+      "difficulty_level": "P",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "2000",
+        "explanation": {
+          "type": "calculation",
+          "note": "2 048 000 бит/с * 8 с = 16 384 000 бит = 2 048 000 байт = 2000 Кбайт."
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точное числовое значение без единиц измерения, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "speed_value",
+          "speed_unit",
+          "time_value",
+          "time_unit",
+          "target_size_unit"
+        ],
+        "generation_algorithm": "Выбрать две известные величины из связи скорость-время-объем и целевую единицу ответа.",
+        "answer_algorithm": "Привести величины к битам и секундам, вычислить неизвестную величину и перевести в целевую единицу.",
+        "validation_rules": [
+          "ответ должен быть целым",
+          "использовать однозначные единицы бит/байт/Кбайт/Мбайт",
+          "формат ответа - одно число"
+        ],
+        "dedupe_rules": [
+          "варьировать неизвестную величину и единицы",
+          "не повторять одинаковые числовые тройки"
+        ],
+        "llm_allowed": [
+          "не требуется"
+        ],
+        "llm_forbidden": [
+          "считать ответ",
+          "менять физическую связь величин"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "numeric_exact",
+        "answer_rule": "Нужно записать размер файла одним числом в Кбайт.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "ответ должен быть целым числом Кбайт",
+          "скорость, время и единицы должны быть согласованы"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "формульный расчет",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.10",
+      "official_topic": "Кодирование текстов. Unicode. Информационный объем текста.",
+      "checked_skill": "Считать объем текста при заданной кодировке символов.",
+      "answer_format": "краткий ответ: число",
+      "demo_example_summary": "В Unicode каждый символ кодируется 16 битами; найти объем предложения в байтах.",
+      "generation_group": "formula",
+      "mutable_elements": [
+        "текст",
+        "кодировка",
+        "бит на символ",
+        "единица ответа"
+      ],
+      "immutable_elements": [
+        "правило подсчета символов",
+        "учет пробелов и знаков препинания",
+        "числовой формат ответа"
+      ],
+      "risk": "medium",
+      "demo_example": "В одной из кодировок Unicode каждый символ кодируется 16 битами. Определите информационный объем в байтах следующего предложения в данной кодировке:\nМама мыла раму.\nЕдиницы измерения писать не нужно.",
+      "grade": 7,
+      "official_task_number": "10",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "30",
+        "explanation": {
+          "type": "calculation",
+          "note": "В предложении 15 символов; 15 * 16 бит = 240 бит = 30 байт."
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за точное числовое значение без единиц измерения, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "encoding_bits_per_symbol",
+          "text",
+          "target_unit"
+        ],
+        "generation_algorithm": "Выбрать кодировку и короткое предложение с контролируемым количеством символов.",
+        "answer_algorithm": "Посчитать все символы предложения, включая пробелы и знаки препинания, умножить на бит на символ и перевести в байты.",
+        "validation_rules": [
+          "число символов должно считаться однозначно",
+          "текст не должен содержать неоднозначных пробелов",
+          "ответ должен быть целым"
+        ],
+        "dedupe_rules": [
+          "не повторять текст",
+          "варьировать длину и кодировку"
+        ],
+        "llm_allowed": [
+          "генерировать короткие фразы заданной длины"
+        ],
+        "llm_forbidden": [
+          "считать ответ без программного пересчета",
+          "использовать символы с неоднозначным подсчетом"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "numeric_exact",
+        "answer_rule": "Нужно записать объем текста одним числом в байтах.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "ответ должен быть целым числом байт",
+          "подсчет символов должен быть однозначным"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "формульный расчет",
+          "требует контроля формулировки",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "medium",
+      "generation_risk_reason": [
+        "средний риск: нужен решатель, дополнительная логика проверки или контроль неоднозначностей"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.11",
+      "official_topic": "Цветовые модели. Модель RGB.",
+      "checked_skill": "Определять цвет по RGB-коду.",
+      "answer_format": "выбор ответа",
+      "demo_example_summary": "Определить цвет RGB(255, 255, 255).",
+      "generation_group": "formula",
+      "mutable_elements": [
+        "RGB-код",
+        "названия цветов",
+        "порядок вариантов"
+      ],
+      "immutable_elements": [
+        "однозначное соответствие RGB и цвета",
+        "понятный школьный набор цветов"
+      ],
+      "risk": "low",
+      "demo_example": "Какой цвет в цветовой модели RGB кодируется как (255, 255, 255)?\n\n1) Белый\n2) Желтый\n3) Пурпурный\n4) Черный",
+      "grade": 7,
+      "official_task_number": "11",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "multiple_choice",
+      "official_answer": {
+        "type": "choice_number",
+        "value": "1",
+        "explanation": {
+          "type": "selected_option",
+          "note": "RGB (255, 255, 255) соответствует белому цвету.",
+          "item": {
+            "number": 1,
+            "text": "Белый"
+          }
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за выбор единственного правильного варианта, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "rgb_value",
+          "color_name_dictionary",
+          "distractor_colors"
+        ],
+        "generation_algorithm": "Выбрать RGB-код базового цвета и сформировать варианты названий цветов.",
+        "answer_algorithm": "Определить цвет по точному RGB-правилу и найти его номер среди вариантов.",
+        "validation_rules": [
+          "RGB-код должен соответствовать школьно узнаваемому цвету",
+          "ровно один вариант должен быть правильным",
+          "значения RGB в диапазоне 0-255"
+        ],
+        "dedupe_rules": [
+          "не повторять одинаковый RGB-код",
+          "варьировать порядок вариантов"
+        ],
+        "llm_allowed": [
+          "не требуется"
+        ],
+        "llm_forbidden": [
+          "называть спорные оттенки без словаря",
+          "считать ответ без таблицы цветов"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "single_choice",
+        "answer_rule": "Нужно выбрать один цвет по RGB-коду.",
+        "answer_structure": {
+          "has_options": true,
+          "option_count": 4,
+          "correct_count": 1,
+          "incorrect_count": 3
+        },
+        "validation_focus": [
+          "ровно 4 варианта ответа",
+          "ровно 1 правильный цвет",
+          "неправильные варианты должны быть другими цветами"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": true,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Можно генерировать первым контуром.",
+        "cannot_generate_reason": "",
+        "complexity_tags": [
+          "формульный расчет",
+          "выбор ответа",
+          "ответ считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "ревью методиста на тестовой пачке"
+        ]
+      },
+      "generation_route": "deterministic",
+      "generation_status": "ready",
+      "generation_complexity": "low",
+      "generation_risk_reason": [
+        "низкий риск: ответ вычисляется или проверяется простым правилом"
+      ],
+      "generation_blockers": [],
+      "generation_recommendation": "генерировать в первом контуре и проверять качество пачками"
+    },
+    {
+      "task_id": "7.12",
+      "official_topic": "Текстовый процессор. Свойства символа и абзаца.",
+      "checked_skill": "Определять свойства абзаца по виду текста.",
+      "answer_format": "краткий ответ: последовательность номеров свойств",
+      "demo_example_summary": "По фрагменту текста выбрать свойства абзаца: отступ, выравнивание и т.д.",
+      "generation_group": "simulator",
+      "mutable_elements": [
+        "текст",
+        "отступы",
+        "выравнивание",
+        "набор свойств",
+        "визуальный образец"
+      ],
+      "immutable_elements": [
+        "свойства должны быть визуально различимы",
+        "ответ содержит номера свойств",
+        "нет конфликтующих стилей"
+      ],
+      "risk": "medium",
+      "demo_example": "В текстовом редакторе набран текст.\n\nФауна Москвы разнообразна. Например, в национальном парке Лосиный Остров водятся не только белки, ежи и зайцы, но и более крупные дикие животные, такие как кабан и лось, пятнистые олени. Водятся и хищники - лисица, норка и горностай. Гнездятся в Верхнеяузской части Лосиного Острова дикие утки и цапли, водятся редкие фазаны и серые куропатки. Со времен Ивана Грозного Лосиный Остров находится под специальной охраной - сначала как место царских охот, а с 1983 года - как природный национальный парк.\n\nВыберите свойства абзацев, присутствующие в данном тексте. В ответе запишите номера свойств в порядке возрастания.\n\n1) Отступ первой строки\n2) Выступ первой строки\n3) Отступ слева\n4) Отступ справа\n5) Выравнивание по левому краю\n6) Выравнивание по правому краю\n7) Выравнивание по центру\n8) Выравнивание по ширине\n\nВизуальное форматирование образца приведено в PDF.",
+      "grade": 7,
+      "official_task_number": "12",
+      "part": 1,
+      "difficulty_level": "B",
+      "max_score": 2,
+      "response_type": "short_exact_with_partial_credit",
+      "official_answer": {
+        "type": "exact",
+        "value": "148",
+        "explanation": {
+          "type": "selected_options",
+          "note": "В ответ записаны номера свойств абзацев, присутствующие в образце.",
+          "items": [
+            {
+              "number": 1,
+              "text": "Отступ первой строки"
+            },
+            {
+              "number": 4,
+              "text": "Отступ справа"
+            },
+            {
+              "number": 8,
+              "text": "Выравнивание по ширине"
+            }
+          ]
+        }
+      },
+      "official_scoring": {
+        "summary": "2 балла за полный правильный ответ; 1 балл, если допущена одна ошибка, включая лишнюю или пропущенную цифру; 0 баллов при двух и более ошибках."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "paragraph_text",
+          "paragraph_styles",
+          "property_options"
+        ],
+        "generation_algorithm": "Сгенерировать или выбрать текст абзаца, применить контролируемые свойства форматирования и показать список свойств.",
+        "answer_algorithm": "Ответом является отсортированный список номеров фактически примененных свойств.",
+        "validation_rules": [
+          "визуальный рендер должен однозначно показывать примененные свойства",
+          "каждое свойство из ответа должно быть видно в образце",
+          "не должно быть конфликтующих признаков"
+        ],
+        "dedupe_rules": [
+          "варьировать текст, выравнивание и отступы",
+          "не повторять одинаковый набор свойств"
+        ],
+        "llm_allowed": [
+          "генерировать нейтральный текст абзаца"
+        ],
+        "llm_forbidden": [
+          "определять свойства по картинке без программного источника стилей",
+          "менять список проверяемых свойств"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "multi_select_options",
+        "answer_rule": "Нужно выбрать все свойства абзацев, присутствующие в образце.",
+        "answer_structure": {
+          "has_options": true,
+          "option_count": 8,
+          "correct_count": 3,
+          "incorrect_count": 5
+        },
+        "validation_focus": [
+          "ровно 8 вариантов свойств",
+          "правильные номера записаны по возрастанию",
+          "свойства должны соответствовать визуальному образцу"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": false,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Не готово для генерации первым контуром.",
+        "cannot_generate_reason": "Нужен валидатор свойств текста и абзаца, чтобы проверить, какие свойства реально применены.",
+        "complexity_tags": [
+          "не простая подстановка",
+          "нужен валидатор свойств",
+          "проверка состояния объекта",
+          "ответ не считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "валидатор свойств текста и абзаца",
+          "ревью методиста"
+        ]
+      },
+      "generation_route": "not_now",
+      "generation_status": "blocked",
+      "generation_complexity": "medium",
+      "generation_risk_reason": [
+        "средний риск: нужен решатель, дополнительная логика проверки или контроль неоднозначностей",
+        "нужен симулятор или исполнитель для проверки"
+      ],
+      "generation_blockers": [
+        "пока не реализована безопасная генерация этого типа задания",
+        "нужен симулятор/исполнитель для проверки результата"
+      ],
+      "generation_recommendation": "не запускать массовую генерацию до появления отдельной спецификации, валидатора или симулятора"
+    },
+    {
+      "task_id": "7.13",
+      "official_topic": "Поиск информации в Интернете/текстовом файле по ключевым словам.",
+      "checked_skill": "Искать нужную информацию в текстовом файле с помощью поисковых средств.",
+      "answer_format": "краткий ответ: число или слово",
+      "demo_example_summary": "В тексте повести найти цену, за которую можно побрить полбороды.",
+      "generation_group": "solver",
+      "mutable_elements": [
+        "текстовый источник",
+        "ключевые слова",
+        "вопрос",
+        "тип ответа"
+      ],
+      "immutable_elements": [
+        "ответ должен быть однозначен",
+        "ответ должен находиться в файле",
+        "не требуется внешнее знание"
+      ],
+      "risk": "medium",
+      "demo_example": "В повести Н.В. Гоголя «Тарас Бульба», текст которой приведен в подкаталоге каталога Проза, один из персонажей говорит другому, за сколько червонцев можно побрить полбороды. С помощью поисковых средств текстового редактора выясните эту цену. Ответ запишите цифрами.",
+      "grade": 7,
+      "official_task_number": "13",
+      "part": 2,
+      "difficulty_level": "B",
+      "max_score": 1,
+      "response_type": "short_exact",
+      "official_answer": {
+        "type": "exact",
+        "value": "2",
+        "explanation": {
+          "type": "exact_value",
+          "note": "Найденная в тексте цена бритья полбороды: 2 червонца."
+        }
+      },
+      "official_scoring": {
+        "summary": "1 балл за правильный ответ, найденный поиском в текстовом файле, иначе 0 баллов."
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "text_corpus",
+          "search_question",
+          "target_answer",
+          "keywords"
+        ],
+        "generation_algorithm": "Подготовить текстовый файл и вопрос, ответ на который однозначно находится поиском по ключевым словам.",
+        "answer_algorithm": "Выполнить программный поиск по корпусу и проверить единственное извлекаемое значение.",
+        "validation_rules": [
+          "ответ должен встречаться в тексте однозначно",
+          "вопрос должен решаться поиском, а не внешними знаниями",
+          "формат ответа должен быть кратким"
+        ],
+        "dedupe_rules": [
+          "не повторять один и тот же текстовый фрагмент",
+          "варьировать ключевые слова и целевой факт"
+        ],
+        "llm_allowed": [
+          "создавать или адаптировать короткие тексты и вопросы"
+        ],
+        "llm_forbidden": [
+          "вставлять факт без автоматической проверки наличия в тексте",
+          "требовать знания вне файла"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "exact_value",
+        "answer_rule": "Нужно записать найденное значение из текстового источника.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "ответ должен находиться поиском в тексте",
+          "ответ не должен требовать внешних знаний"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": false,
+        "has_unambiguous_answer": true,
+        "fit_conclusion": "Не готово для генерации первым контуром.",
+        "cannot_generate_reason": "Нужен решатель или валидатор, чтобы подтвердить точное значение ответа.",
+        "complexity_tags": [
+          "не простая подстановка",
+          "нужен решатель",
+          "контроль единственности ответа"
+        ],
+        "needed_for_safe_generation": [
+          "алгоритм проверки ответа",
+          "контроль единственности решения",
+          "ревью методиста"
+        ]
+      },
+      "generation_route": "llm_assisted",
+      "generation_status": "planned",
+      "generation_complexity": "medium",
+      "generation_risk_reason": [
+        "средний риск: нужен решатель, дополнительная логика проверки или контроль неоднозначностей",
+        "нужен решатель для подтверждения правильного ответа"
+      ],
+      "generation_blockers": [
+        "пока не реализована безопасная генерация этого типа задания",
+        "нужен решатель для автоматического подтверждения ответа"
+      ],
+      "generation_recommendation": "передавать в методистский контур как LLM-assisted черновик с обязательным ревью и последующей валидацией"
+    },
+    {
+      "task_id": "7.14",
+      "official_topic": "Создание, редактирование и форматирование текстового документа.",
+      "checked_skill": "Создавать документ с заданным текстом, таблицей и форматированием.",
+      "answer_format": "файл: odt/doc/docx",
+      "demo_example_summary": "Воспроизвести оформление текста про полуострова и таблицу.",
+      "generation_group": "manual_check",
+      "mutable_elements": [
+        "тема текста",
+        "табличные данные",
+        "набор форматирований",
+        "числовые параметры отступов",
+        "выделения"
+      ],
+      "immutable_elements": [
+        "проверка навыка работы в текстовом редакторе",
+        "наличие текста и таблицы",
+        "критерии оценивания"
+      ],
+      "risk": "high",
+      "demo_example": "Создайте в текстовом редакторе документ, точно воспроизведя все оформление текста, имеющееся в образце (после черты). Для удобства Вы можете открыть файл «14.TXT» и взять из него текст.\nДанный текст содержит два абзаца, заголовок и таблицу, должен быть набран шрифтом размером 14 пунктов обычного начертания. Отступ первой строки абзацев основного текста - 1 см. Расстояние между строками текста не менее одинарного, но не более полуторного междустрочного интервала. Основной текст выровнен по ширине; заголовки в тексте и таблице - по центру; в ячейках первого столбца применено выравнивание по левому краю; в ячейках второго столбца - по центру. В основном тексте и таблице есть слова, выделенные полужирным шрифтом, курсивом или подчеркиванием. Таблица выровнена на странице по центру по горизонтали. Ширина таблицы меньше ширины основного текста.\nПри этом допустимо, чтобы ширина Вашего текста отличалась от ширины текста в примере, поскольку ширина текста зависит от размеров страницы и полей. В этом случае разбиение текста на строки должно соответствовать стандартной ширине абзаца.\nТекст сохраните в файле, имя которого Вам сообщат организаторы.\nФайл ответа необходимо сохранить в одном из следующих форматов: *.odt, или *.doc, или *.docx.\n\nПолуостров - часть суши, которая с одной стороны примыкает к материку или острову, а со всех остальных сторон омывается водами.\n\nПо своему происхождению различаются следующие группы полуостровов: отчленившиеся (продолжение суши в геологическом отношении - Апеннинский); присоединившиеся к материку (геологически не связаны с материком - Индостан); аккумулятивные (чаще всего образуются в реках и озерах).\n\nКрупнейшие полуострова\n\nПолуострова | Площадь, тыс. км2\nАравийский | 3250\nИндокитай | 2400\nИндостан | 2000\nЛабрадор | 1400\nСкандинавский | 800\n\nВизуальное оформление образца приведено в PDF.",
+      "grade": 7,
+      "official_task_number": "14",
+      "part": 2,
+      "difficulty_level": "P",
+      "max_score": 3,
+      "response_type": "file_upload",
+      "official_answer": {
+        "type": "criteria_based",
+        "value": null,
+        "explanation": {
+          "type": "criteria_based",
+          "note": "Одного краткого ответа нет: файл оценивается по критериям оформления документа."
+        }
+      },
+      "official_scoring": {
+        "summary": "3 балла за документ, соответствующий образцу; 2 или 1 балл по числу нарушений в основном тексте и таблице; 0 баллов, если условия для 1 балла не выполнены.",
+        "criteria": [
+          "основной текст набран прямым нормальным шрифтом 14 пт",
+          "нужные слова выделены полужирным, курсивом или подчеркиванием",
+          "междустрочный интервал от одинарного до полуторного",
+          "абзацы выровнены по ширине",
+          "заголовок выровнен по центру",
+          "абзацный отступ 1 см без пробелов",
+          "таблица имеет нужное число строк и столбцов",
+          "выравнивание ячеек соответствует образцу",
+          "таблица уже основного текста и выровнена по центру"
+        ]
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "source_text",
+          "table_data",
+          "formatting_requirements",
+          "allowed_file_formats"
+        ],
+        "generation_algorithm": "Подготовить образец документа с текстом, заголовком, таблицей и набором требований к форматированию.",
+        "answer_algorithm": "Проверка требует анализа файла документа и соответствия критериям форматирования.",
+        "validation_rules": [
+          "должен существовать эталонный образец",
+          "критерии проверки должны быть формализованы до генерации",
+          "текст и таблица должны быть воспроизводимы учащимся"
+        ],
+        "dedupe_rules": [
+          "варьировать тему текста и таблицу",
+          "не повторять одинаковые наборы форматирования"
+        ],
+        "llm_allowed": [
+          "генерировать текст и табличные данные"
+        ],
+        "llm_forbidden": [
+          "автоматически засчитывать файл без парсинга документа",
+          "создавать требования, которые нельзя проверить"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "criteria_based_file",
+        "answer_rule": "Нужно создать файл документа, оцениваемый по критериям.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "нет единственного краткого ответа",
+          "проверяются форматирование, таблица и сохранение файла"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": false,
+        "has_unambiguous_answer": false,
+        "fit_conclusion": "Не готово для генерации первым контуром.",
+        "cannot_generate_reason": "Ответ проверяется не простой строкой, а документом: нужно оценить текст, таблицу и форматирование.",
+        "complexity_tags": [
+          "не простая подстановка",
+          "нужна проверка файла",
+          "нужна проверка таблицы",
+          "нужна проверка форматирования",
+          "нет одного однозначного эталонного ответа",
+          "нужна ручная проверка",
+          "ответ не считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "валидатор документа или критерии ручной проверки",
+          "эталонный образец",
+          "ревью методиста"
+        ]
+      },
+      "generation_route": "not_now",
+      "generation_status": "blocked",
+      "generation_complexity": "high",
+      "generation_risk_reason": [
+        "высокий риск: нужен отдельный способ проверки корректности варианта",
+        "ответом является файл, а не краткая строка",
+        "нет единственного краткого ответа: оценка идет по критериям",
+        "нужна ручная или специализированная проверка результата"
+      ],
+      "generation_blockers": [
+        "пока не реализована безопасная генерация этого типа задания",
+        "ответом является файл, требуется проверка содержимого файла",
+        "нет единственного краткого эталонного ответа",
+        "требуется ручная или специализированная проверка оформления",
+        "формат не сводится к простой сверке строки"
+      ],
+      "generation_recommendation": "не запускать массовую генерацию до появления отдельной спецификации, валидатора или симулятора"
+    },
+    {
+      "task_id": "7.15",
+      "official_topic": "Работа с графической информацией.",
+      "checked_skill": "Создавать изображение из фигур, стрелок и текстовых фрагментов.",
+      "answer_format": "файл изображения или презентации",
+      "demo_example_summary": "Нарисовать изображение из прямоугольников, стрелок и подписей.",
+      "generation_group": "manual_check",
+      "mutable_elements": [
+        "фигуры",
+        "расположение",
+        "стрелки",
+        "текстовые фрагменты",
+        "тема схемы"
+      ],
+      "immutable_elements": [
+        "количество и типы объектов должны быть проверяемы",
+        "критерии расположения и текста",
+        "формат файла"
+      ],
+      "risk": "high",
+      "demo_example": "Нарисуйте в любом графическом редакторе или редакторе презентаций изображение: четыре прямоугольника, три линии со стрелками, четыре текстовых фрагмента.\nИзображение сохраните в файле, имя которого Вам сообщат организаторы.\n\nВизуальный образец изображения приведен в PDF.",
+      "grade": 7,
+      "official_task_number": "15",
+      "part": 2,
+      "difficulty_level": "B",
+      "max_score": 2,
+      "response_type": "file_upload",
+      "official_answer": {
+        "type": "criteria_based",
+        "value": null,
+        "explanation": {
+          "type": "criteria_based",
+          "note": "Одного краткого ответа нет: изображение оценивается по соответствию образцу и требованиям."
+        }
+      },
+      "official_scoring": {
+        "summary": "2 балла за изображение, соответствующее образцу; 1 балл при не более чем четырех нарушениях; 0 баллов, если условия для 1 балла не выполнены.",
+        "criteria": [
+          "количество и расположение фигур совпадают с образцом",
+          "содержание текстовых фрагментов совпадает с образцом",
+          "пропорции и размер текста могут различаться",
+          "ошибками считаются неверное расположение, перекрытие текста и фигур, неверный текст, отсутствие фигуры или текста"
+        ]
+      },
+      "generation_spec": {
+        "input_parameters": [
+          "shape_count",
+          "arrow_count",
+          "text_fragments",
+          "layout_template",
+          "allowed_tools"
+        ],
+        "generation_algorithm": "Сформировать образец схемы из прямоугольников, стрелок и подписей.",
+        "answer_algorithm": "Проверка требует сравнения изображения или презентации с эталонной схемой по объектам и расположению.",
+        "validation_rules": [
+          "образец должен задавать точное число объектов",
+          "подписи должны быть проверяемыми",
+          "критерии допуска по расположению должны быть определены"
+        ],
+        "dedupe_rules": [
+          "варьировать подписи и расположение объектов",
+          "не повторять один и тот же шаблон схемы"
+        ],
+        "llm_allowed": [
+          "генерировать подписи и сюжет схемы"
+        ],
+        "llm_forbidden": [
+          "оценивать изображение без визуальной или объектной проверки",
+          "создавать слишком сложную схему вне формата ВПР"
+        ]
+      },
+      "generation_requirements": {
+        "must_preserve_checked_skill": true,
+        "must_preserve_answer_format": true,
+        "answer_kind": "criteria_based_file",
+        "answer_rule": "Нужно создать графический файл или презентацию, оцениваемые по критериям.",
+        "answer_structure": {
+          "has_options": false,
+          "option_count": null,
+          "correct_count": null,
+          "incorrect_count": null
+        },
+        "validation_focus": [
+          "нет единственного краткого ответа",
+          "проверяется соответствие изображению-образцу"
+        ]
+      },
+      "generation_fit": {
+        "has_fixed_template": true,
+        "has_allowed_slots": true,
+        "answer_computed_by_code": false,
+        "has_unambiguous_answer": false,
+        "fit_conclusion": "Не готово для генерации первым контуром.",
+        "cannot_generate_reason": "Ответ проверяется не простой строкой, а графическим файлом или презентацией: нужно оценить объекты и их расположение.",
+        "complexity_tags": [
+          "не простая подстановка",
+          "нужна проверка файла",
+          "нужна проверка графики",
+          "нет одного однозначного эталонного ответа",
+          "нужна ручная проверка",
+          "ответ не считается кодом"
+        ],
+        "needed_for_safe_generation": [
+          "валидатор изображения/презентации или критерии ручной проверки",
+          "эталонная схема",
+          "ревью методиста"
+        ]
+      },
+      "generation_route": "not_now",
+      "generation_status": "blocked",
+      "generation_complexity": "high",
+      "generation_risk_reason": [
+        "высокий риск: нужен отдельный способ проверки корректности варианта",
+        "ответом является файл, а не краткая строка",
+        "нет единственного краткого ответа: оценка идет по критериям",
+        "нужна ручная или специализированная проверка результата"
+      ],
+      "generation_blockers": [
+        "пока не реализована безопасная генерация этого типа задания",
+        "ответом является файл, требуется проверка содержимого файла",
+        "нет единственного краткого эталонного ответа",
+        "требуется ручная или специализированная проверка оформления",
+        "формат не сводится к простой сверке строки"
+      ],
+      "generation_recommendation": "не запускать массовую генерацию до появления отдельной спецификации, валидатора или симулятора"
+    }
+  ]
+}
